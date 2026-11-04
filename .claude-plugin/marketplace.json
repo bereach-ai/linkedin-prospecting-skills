@@ -1,0 +1,24 @@
+{
+  "name": "bereach-skills",
+  "description": "BeReach skills for Claude: prospecting on LinkedIn and by cold email.",
+  "owner": {
+    "name": "BeReach",
+    "url": "https://bereach.ai"
+  },
+  "plugins": [
+    {
+      "name": "linkedin-prospecting-skills",
+      "source": "./",
+      "description": "Six skills for prospecting on LinkedIn and by cold email with Claude: persona cards, your own voice, one message template per persona, the whole outreach loop measured at 7 days, and the BeReach setup. Start with linkedin-outreach-method.",
+      "author": {
+        "name": "BeReach",
+        "url": "https://bereach.ai"
+      },
+      "homepage": "https://bereach.ai/claude-skills-for-linkedin?utm_source=github&utm_medium=readme&utm_campaign=linkedin-prospecting-skills",
+      "repository": "https://github.com/bereach-ai/linkedin-prospecting-skills",
+      "license": "MIT",
+      "keywords": ["linkedin", "prospecting", "sales", "outreach", "cold-email", "personas", "lead-generation", "b2b"],
+      "category": "productivity"
+    }
+  ]
+}
