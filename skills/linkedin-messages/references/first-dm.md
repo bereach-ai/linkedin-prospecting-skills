@@ -1,7 +1,7 @@
 # The first message after they accept
 
 When: approved once the person reads `connected` in `bereach_contacts` (`campaignId` of the list,
-`outreachStatus: "connected"`) (SKILL.md, Step 5). Approved earlier, the line sends it after the
+`outreachStatus: "connected"`) (SKILL.md, Step 5). Approved earlier, it goes out after the
 accept, usually within an hour or two, which reads automated. Waiting 1 to 3 days after the accept is
 practice, not measured.
 

@@ -22,7 +22,7 @@ Same names in every skill. Before drawing a page, read its wireframe in `referen
 | Order | Artifact | Drawn by | Waits for a yes |
 |---|---|---|---|
 | before | One question round (a message) | this skill | the answers; a blank becomes a `(guess)` |
-| 1 | Plan and personas (cards v1, people in the account, searches, 3 message previews) | this skill, cards by linkedin-personas | yes: the searches spend credits |
+| 1 | Plan and personas (cards v1, people in the account, searches, 3 message previews) | this skill, cards by linkedin-personas | yes: the searches spend money |
 | 2 | Invitations to send | this skill | yes: it sends |
 | 3 | Voice and messages (Voice card, What got replies folded, Message templates) | linkedin-voice, linkedin-messages | yes: the words go out in the user's name |
 | 4 | Drafts for review, Follow-ups to send, per batch | this skill | each send |
@@ -36,8 +36,8 @@ Same names in every skill. Before drawing a page, read its wireframe in `referen
 
 - Persona cards and templates: `offering`, `## Personas` (saving replaces it: read it whole, keep the rest). Voice
   card: `playbook`, one per language. Persona, half, day-7 read: contact tags, `bereach_contact_update` `tags: { add }`, never `set` (it wipes the other tags).
-- Credits (every skill): said only where a search spends them (its page asks before spending; a contacts offer
-  costs a search per yes). Never on the message side: no credit word in a chat line, page, choice, test or craft answer
+- Cost (every skill), always in money (`spent`), never in credits: said only where a search spends it (its page asks
+  before spending; a contacts offer costs a search per yes). Never on the message side: no cost word in a chat line, page, choice, test or craft answer
   about briefs, profile reads, drafts, invitations or messages, even when the user raised them (answer the craft
   only), and never a reason to skip a brief or a read.
 
@@ -58,7 +58,8 @@ The question round is the first message: only step 1 is read before it; briefs r
    then the band **3 premiers messages**: previews to 3 real leads, each fully briefed and checked (linkedin-messages, The fact per lead and Show). On the yes (no
    search: at once): `bereach_run_searches`, the cards saved, sure rows tagged; the page is republished with what was found.
 5. Every filter answered (place AND size) applied; out of scope (student, own profile, side project, own team,
-   outside the ICP) leaves with one grey line and never comes back.
+   outside the ICP, judged on the company and never on a title alone) leaves with one grey line and never
+   comes back.
 6. A repeat search short of new people: one widening proposed, never waited on. A title that changes the role, or a
    country where the card's busy months or Why now do not hold, is a new card (linkedin-personas), never in a running
    test; a new range goes in the card's Found by. Run it at most a week before the invitations it feeds.

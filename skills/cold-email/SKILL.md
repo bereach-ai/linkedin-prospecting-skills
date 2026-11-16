@@ -9,7 +9,7 @@ BeReach finds the work email; Claude writes the drafts. **The user sends them fr
 email tool.** Nothing here sends or reads an email. `bereach_draft_dm`, `bereach_send_dm` and
 `bereach_schedule_drafts` are for LinkedIn messages: never use them for an email.
 
-Each step ends with a **Deliver**: a page drawn as in `references/artifacts.md`. **Only a page that spends email credits or hands over emails to send waits for the user's yes; the
+Each step ends with a **Deliver**: a page drawn as in `references/artifacts.md`. **Only a page that spends money on emails or hands over emails to send waits for the user's yes; the
 Sending check is shown and Claude goes on.**
 
 Refused with a trial link: give it to the user and stop, no retry.
@@ -72,10 +72,14 @@ offering whole.
 
 ## Step 4. Emails, then the reasons
 
-1. `bereach_find_emails` with every READY `contactId` in ONE call (25 at most). One email credit per email
-   found; none found is free. Quote `emailCreditsUsed` from the reply, never a sum.
-2. Only `verified: true` is sendable; else "unverified, skip".
-3. Email credits run out: give `buyCreditsUrl` and the `note`, stop for the people left.
+1. `bereach_find_emails` with every READY `contactId` in ONE call (25 at most). Charged per email found;
+   a call that finds none costs one email. Quote `spent` from the reply, in money, never a sum.
+2. Only `verified: true` is sendable; else "unverified, skip". `personalMailbox: true` (a personal mail
+   provider, common for freelancers): show it flagged, the user decides whether to write there. No email:
+   say the row's `reason` in plain words. `excluded`: on the user's exclusion list, never write to them.
+3. Nothing left to spend: give `topUpUrl` and the `note`, stop for the people left. Stopped part way by the
+   five-hour usage limit (`stopped`): say so once with `stopped.resetsAt`, and that money added by card at
+   `stopped.topUpUrl` is not held by the limit; the people left cost nothing.
 4. `bereach_brief` (`contactId`, `campaignId`, no `include`, `historyVerbatim` 200; `maxAgeDays` left at its
    default, the conversation is read anew) for every READY person before each email to them,
    batches included. For a whole list, `bereach_add_signals`, within the Who is who yes. Nothing usable:
@@ -96,7 +100,8 @@ plus their line. Self-check and fix every draft. An offer not deliverable now: b
 - `bereach_contact_update` on everyone handed over: `tags.add` `["cold-email", "cold-email-YYYY-MM-DD"]`.
   Never `tags.set`; leave `notes` alone.
 - One line: own mailbox, 20 to 50 a day at most, tracking off, found addresses not emailed deleted
-  (`references/deliverability.md`, `legal.md`).
+  (`references/deliverability.md`, `legal.md`). A new list starts with one small batch whose bounces are read
+  before the rest; a hard bounce is never retried.
 
 ## Step 7. Replies and results
 

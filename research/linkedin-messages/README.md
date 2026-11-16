@@ -73,7 +73,7 @@ subject, a mutual connection, a trigger), under 200 characters, no pitch, no que
 with `bereach_status` `connections.trend` (withNote vs withoutNote, accepted within 7 days), and judge only once
 each side has 10 or more sent (the rate is null below that).
 
-**Connector fact.** `bereach_connect` sends the same note to everyone in one call. A personal note means one call
+**Connector fact.** One `bereach_connect` call carries the same note for everyone in it. A personal note means one call
 for that person; bare invitations go in one call together.
 
 ---
@@ -122,7 +122,7 @@ whole persona ("Teams that run water networks usually..."). A relevant message b
 - **The breakup.** Braun's "detach" and Voss's one-liners ("Have you given up on this?"). Breakup language in a
   late bump: +89%. It gives permission to say no, and many people answer that.
 - **Timing (practice, nothing measured on LinkedIn):** first message 1 to 3 days after acceptance; then about 3,
-  5, 7 and 10 days apart. BeReach's line sends an approved first message soon after the accept, so a longer
+  5, 7 and 10 days apart. An approved first message goes out soon after the accept, so a longer
   wait means approving after the accept. Acceptance itself takes up to a week (88% within 7 days).
 - **Voice notes.** One randomized test: as the second touch, replies 30.7% to 33.7% and meetings 4.1% to 5.0%,
   among founders of small firms; worse where a formal register is expected. Big multipliers elsewhere are

@@ -187,7 +187,7 @@ connected to Claude, they run the whole loop:
 
 - **Find the people for each persona**, each with a reason to write to them now, dated when one exists,
   leaving out your customers and competitors.
-- **Send what you approve** from your own LinkedIn account: invitations, first messages, follow-ups.
+- **Send what you approve**: invitations, first messages, follow-ups.
 - **Read the replies** so every answer gets the right next message.
 - **Measure acceptance and replies at 7 days**, per persona, and keep your persona cards and voice card
   across chats.

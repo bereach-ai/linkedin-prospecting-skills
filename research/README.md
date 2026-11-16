@@ -61,7 +61,7 @@ numbers are vendor correlations. The only number about a user's own messages is 
 
 No controlled test anywhere of: one copy framework against another; tu against vous; persona cards against no
 cards; a headline, banner or "About" section on acceptance; voice notes outside one founder-led segment.
-Each is a test BeReach can run on a user's own numbers with `bereach_connect` and `bereach_status`.
+Each is a test Claude can run on a user's own numbers with `bereach_connect` and `bereach_status`.
 
 ## Note on links to the skills
 

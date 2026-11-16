@@ -97,6 +97,10 @@ they meant it, to why the user writes, and add one clause on why it matters to t
 the date. After a note, the first message opens on a second fact, the consequence
 or the offer's reason, never the note's line.
 
+Never a fact from their own sales pitch, a goodbye or job-change note, or a personal topic (health, family);
+a reply they wrote under their own post is their own post. Before showing a batch, read the drafts side by
+side: an opening or a turn of phrase several drafts share reads as machine-written; rewrite it.
+
 ## Step 4. Show
 
 **Deliver: "Drafts for review"**: 3 real rendered examples, then only rows that need a decision (TO FIX

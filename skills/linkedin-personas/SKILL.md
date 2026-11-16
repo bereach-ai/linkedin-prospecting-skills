@@ -66,6 +66,9 @@ Before sorting, read `references/persona-card.md` (ICP, plan groups and cards; M
 Untouched people first, then each search's, from the row (title, company, `whyNow`); no profile data:
 amber `pas de profil : N`. Keep on the row any fact settling the persona, dated (month and year).
 
+- Company first, then title: what the company sells and to whom puts it in or out of an ICP, then the title
+  picks the card. A title alone never puts someone out of scope while the company is unclear: `CHECK` until
+  the brief shows it.
 - One persona per lead. Two fit: the one whose Why now window the dated `whyNow` falls in, or whose ICP the
   company is in, else `CHECK`. A batch rule for titles outside a card's Found by adds them to it on the
   same rule row; else they stay `CHECK`.

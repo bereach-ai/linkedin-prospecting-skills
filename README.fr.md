@@ -189,7 +189,7 @@ connecté à Claude, ils mènent toute la boucle :
 
 - **Trouver les personnes de chaque persona**, chacune avec une raison de lui écrire maintenant, datée quand
   il y en a une, sans vos clients ni vos concurrents.
-- **Envoyer ce que vous validez** depuis votre propre compte LinkedIn : invitations, premiers messages, relances.
+- **Envoyer ce que vous validez** : invitations, premiers messages, relances.
 - **Lire les réponses** pour que chacune reçoive le bon message suivant.
 - **Mesurer acceptations et réponses à 7 jours**, par persona, et garder vos fiches persona et votre carte de
   voix d'une conversation à l'autre.

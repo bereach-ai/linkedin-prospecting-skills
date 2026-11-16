@@ -3,8 +3,8 @@
 One page per step: a title, the problems as chips (red holds a row or a send, amber: Claude goes on, grey
 not readable yet), ONE visual, one short line per block, then, on a page that waits for a yes (the order table), "Vous
 validez : ..." / "Your call: ..." with the one decision; on any other, "Je continue : ..." / "Next: ..." saying
-what Claude does now. Real leads only, in the user's language. Counts under 10 sent, never a percent. Credits
-only in the footer of a page whose searches spend them (an estimate says "estimé" and is never summed), never for briefs, profile reads, drafts, invitations or messages, never a chip, never a balance; no other footer (never how the page was made; at most
+what Claude does now. Real leads only, in the user's language. Counts under 10 sent, never a percent. Cost, in
+money, only in the footer of a page whose searches spend it (an estimate says "estimé" and is never summed), never for briefs, profile reads, drafts, invitations or messages, never a chip, never a balance; no other footer (never how the page was made; at most
 one line on what happens next, and at most one app link, App links below). Leads as first name and last
 initial, never a photo. No tool, tag or field name, no vendor, never "scraper", "export", "autopilot",
 "sends for you", never "data from LinkedIn", no em or en dash; the same words are rephrased inside the
@@ -77,7 +77,7 @@ Prochaine décision : 24 oct, les relances du lot 1
 Crédits des recherches : 284
 ```
 Fields: ONE stepper (at most 5 steps, done and next, dated next steps grey `prévu`), ONE line "Prochaine
-décision : <date>, <what>" and no "Vous validez", ONE credits line: what the searches spent, nothing
+décision : <date>, <what>" and no "Vous validez", ONE cost line: what the searches spent, in money, nothing
 else. At most one line per open fact with its consequence (a reply waiting and its age, a late accept,
 "lecture le 26 nov", the next send date with its reason when over 2 weeks away). A to-do left to the user
 shows on two Overviews at most, then in one folded "à faire" line. Never a chip row repeated from a page,
@@ -102,7 +102,7 @@ Je continue : les invitations
 ```
 Fields: per persona the untouched people already in the account, what is still searched, why them in plain
 words (one row per door: `references/search-doors.md`), found, kept, spent; the cards v1
-(linkedin-personas); the questions answered in chat as chips; estimated credits in the footer; a count
+(linkedin-personas); the questions answered in chat as chips; the estimated cost, in money, in the footer; a count
 only when not zero.
 Band "3 premiers messages" / "3 first messages": 3 real leads sure on Who is who, one per persona when
 possible (the rest from the largest), each the lead with the strongest known fact (a signal, a recent post);
@@ -256,4 +256,4 @@ given in chat, one line, when the step it belongs to is done.
 | Drafts for review, after a reasons-to-write run | the `list_url` `bereach_add_signals` returned | La raison d'écrire de chacun est sur la liste |
 | After a fit check the user asked for | the `list_url` `bereach_check_fit` returned | Triez ou filtrez par adéquation |
 | Any page, while a tool says no account is connected or it signed out | https://chat.bereach.ai/connect/linkedin | Connecter votre compte |
-| Any page, credits run out or a plan is needed | https://chat.bereach.ai/settings#billing | Votre abonnement |
+| Any page, nothing left to spend or a plan is needed | https://chat.bereach.ai/settings#billing | Votre abonnement |
