@@ -3,9 +3,9 @@
 One page per step: a title, the problems as chips (red holds a row or a send, amber: Claude goes on, grey
 not readable yet), ONE visual, one short line per block, then, on a page that waits for a yes (the order table), "Vous
 validez : ..." / "Your call: ..." with the one decision; on any other, "Je continue : ..." / "Next: ..." saying
-what Claude does now. Real leads only, in the user's language. Counts under 10 sent, never a percent. Cost, in
-money, only in the footer of a page whose searches spend it (an estimate says "estimé" and is never summed), never for briefs, profile reads, drafts, invitations or messages, never a chip, never a balance; no other footer (never how the page was made; at most
-one line on what happens next, and at most one app link, App links below). Leads as first name and last
+what Claude does now. Real leads only, in the user's language. Counts under 10 sent, never a percent. No cost,
+credit or balance on any page. The footer holds at most one line on what happens next and at most one app
+link (App links below), never how the page was made. Leads as first name and last
 initial, never a photo. No tool, tag or field name, no vendor, never "scraper", "export", "autopilot",
 "sends for you", never "data from LinkedIn", no em or en dash; the same words are rephrased inside the
 user's own quoted text too. No statistics or method words on a page: say "le guide" / "l'exemple chiffré" (what
@@ -74,11 +74,9 @@ of THAT send not messaged yet; a quoted message is exactly as sent; no first nam
 Vue d'ensemble · Atelier Nord
 ✓ Invitations  ✓ Voix et messages  ● Brouillons lot 2  ○ Relances 24 oct  ○ Résultats 31 oct
 Prochaine décision : 24 oct, les relances du lot 1
-Crédits des recherches : 284
 ```
 Fields: ONE stepper (at most 5 steps, done and next, dated next steps grey `prévu`), ONE line "Prochaine
-décision : <date>, <what>" and no "Vous validez", ONE cost line: what the searches spent, in money, nothing
-else. At most one line per open fact with its consequence (a reply waiting and its age, a late accept,
+décision : <date>, <what>" and no "Vous validez". At most one line per open fact with its consequence (a reply waiting and its age, a late accept,
 "lecture le 26 nov", the next send date with its reason when over 2 weeks away). A to-do left to the user
 shows on two Overviews at most, then in one folded "à faire" line. Never a chip row repeated from a page,
 no message check before messages exist.
@@ -94,16 +92,14 @@ Plan et personas
 3 premiers messages · aperçu                    [grey aperçu : rien ne part]
 ( 3 bubbles: Claire M. (Syndics), Inès T. (Promoteurs), Hugo B. (Syndics), as each would get it )
 Vous validez : je lance ces recherches
-(footer) ~180 crédits estimés
 --- after the searches, same page ---
 126 gardés · 23 retirés : hors de Lyon, plus de 200 salariés, étudiants (grey)
 Je continue : les invitations
-(footer) 184 crédits · Votre liste : <list_url>
+(footer) Votre liste : <list_url>
 ```
 Fields: per persona the untouched people already in the account, what is still searched, why them in plain
-words (one row per door: `references/search-doors.md`), found, kept, spent; the cards v1
-(linkedin-personas); the questions answered in chat as chips; the estimated cost, in money, in the footer; a count
-only when not zero.
+words (one row per door: `references/search-doors.md`), found, kept; the cards v1
+(linkedin-personas); the questions answered in chat as chips; a count only when not zero.
 Band "3 premiers messages" / "3 first messages": 3 real leads sure on Who is who, one per persona when
 possible (the rest from the largest), each the lead with the strongest known fact (a signal, a recent post);
 its `bereach_brief`, every part on, gives the two per-lead slots, both highlighted: the fact (linkedin-messages, The fact per lead) and the offer's object framed by it. A brief with no
@@ -112,7 +108,7 @@ none of the persona has one, at most one bubble in 3. Written by the
 linkedin-messages skill (its fact, Show and chips) from the v1 card in its template per type, the voice
 from the user's messages that got replies; the offer only one the user made or a prospect asked for, else their
 proven ask, never a placeholder. Grey `aperçu`
-on each bubble: never drafted in BeReach, never queued, never sent; the Message checks run, each the framework whole, amber `long` over about 500. No lead in the account yet: drawn on the republish after the searches. No credits for the briefs.
+on each bubble: never drafted in BeReach, never queued, never sent; the Message checks run, each the framework whole, amber `long` over about 500. No lead in the account yet: drawn on the republish after the searches.
 Flags: amber `un rôle fait plus de la moitié : scinder ?` (only when its ICP was not put first) · grey
 `marchés en attente` · amber `moins de nouveaux que prévu : on part avec ceux-là` · amber `pas de
 profil : N`. No search ran: no "Vous validez", the page ends on "Je continue : les invitations".
@@ -242,7 +238,7 @@ draft's fixed words differ from the saved template) · amber `deux changements` 
 ou la relance 1`.
 
 ## App links (one line in the footer)
-At most one link per page, after any search credits, with one line saying what opens. Only a link a tool
+At most one link per page, with one line saying what opens. Only a link a tool
 returned or one in this table; never a list address built by hand. A `fixUrl` that starts with `/` gets
 `https://chat.bereach.ai` in front (the sign-in challenge link is already whole). The same link is also
 given in chat, one line, when the step it belongs to is done.

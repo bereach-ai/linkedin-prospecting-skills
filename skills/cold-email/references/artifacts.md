@@ -8,7 +8,7 @@ Six pages, one per Deliver in `SKILL.md`, named as there.
   "Vous validez : ..." / "Your call: ..." with the one decision ("Je continue : ..." on the Sending check). At most one short line per block.
 - Problems first: red chip = blocks the row, amber = the user looks, grey = info. Flagged rows on top.
 - The user's language. No tool, tag or field name, no vendor, never "data from LinkedIn". No lead photo.
-- Numbers only from a tool reply or the user; a cost before spending reads "jusqu'à N crédits".
+- Numbers only from a tool reply or the user. No cost, credit or balance on any page.
 - Leads as first name and last initial; no em or en dash; a chip only for a problem, never a zero count.
   Long lists fold ("+12 autres, tous ok").
 - A band under the title, in the user's language, `Étape N · Framework (Auteur)`, naming the framework or rule from `frameworks.md` that shaped the page.
@@ -42,16 +42,15 @@ Qui est qui : Syndics Lyon                29 oct.
 Hugo B.   Régie Fictia   reprend 3 immeubles   prêt
 Sarah M.  Orvia          syndic ou gérant ?    à vérifier
 > 2 en attente, aucun e-mail
-Coût : jusqu'à 19 crédits e-mail ; +1 si Sarah est validée
-Vous validez : ces 19 personnes et ce coût.
+Vous validez : ces 19 personnes.
 ```
 
 Fields per person, grouped by persona: name, company, why this persona, why now (fact and date, or none),
 status. Waiting people fold at the bottom with their reason. Do-not-contact: one grey count only.
 Flags: amber `à vérifier` with its question, grey `en attente` (student, side project, own profile,
-colleague, out of scope, third at one company, Germany), red `crédits insuffisants`.
-Cost for READY people only, plus the reasons-to-write ceiling for the whole list, "+N si validés" for CHECK people. Footer: Vos contacts : https://chat.bereach.ai/contacts.
-Decision: these people and this cost.
+colleague, out of scope, third at one company, Germany).
+Footer: Vos contacts : https://chat.bereach.ai/contacts.
+Decision: these people.
 
 ## 3. Message templates (Step 3, one page per persona)
 
@@ -91,7 +90,6 @@ Brouillons à relire : Syndics Lyon, 29 oct.
 Inès T.    repli 2               (profil lu, rien)       ~~ancienne ligne~~ ...     corrigé : profil récité
 > 13 prêts (repliés)
 Vous validez : 16 prêts, 2 retirés.
-(footer) 15 crédits e-mail
 ```
 
 Always 3 real emails rendered, then only the rows needing a decision; never dozens of identical rows.
@@ -102,7 +100,7 @@ Flags: red `profil récité`, `fait sans lien`, `date périmée` (over 6 months,
 `temps du verbe` (tense against the date), `inventé`, `> 240 car.` (personal line),
 `langue` (wrong tu/vous, lowercase "bonjour" with vous), `e-mail non vérifié`, and every red flag of the templates page;
 amber `hésitation`, `ouverture répétée` (3 or more drafts sharing their first 5 words or shape), `sans fiche`, `même société`;
-grey `hors ICP` / `pas ce persona` (on hold, no email), `aucune adresse, 0 crédit`, `profil lu, rien d'utile`.
+grey `hors ICP` / `pas ce persona` (on hold, no email), `aucune adresse`, `profil lu, rien d'utile`.
 Decision: which drafts go, which are removed.
 
 ## 5. Ready to send (Step 6)

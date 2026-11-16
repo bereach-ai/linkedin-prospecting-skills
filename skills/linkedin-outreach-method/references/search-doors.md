@@ -28,17 +28,17 @@ A persona short of people: the doors below.
 
 ## The doors
 
-| Card field or ask | Door | Credits | Saves to the list |
-|---|---|---|---|
-| Found by (titles, seniority) inside the ICP: always first for a persona short of people | `bereach_plan_searches`, then `bereach_run_searches` | plan free; run about 11 per 25 people, capped at the plan's estimate | yes |
-| Why now or Signal is a company event (a raise, a new executive) | `bereach_find_signals`: events first, read them, then resolve the chosen companies with the card's role | events 4 to 11; resolve about 11 to 20 per company, nothing when nobody comes back | yes, at resolve |
-| Why now or Signal is a post on a topic | `bereach_find_posts` with `since`, `authorTitle`, `authorLocation`; then `bereach_collect_engagers` on the two or three best posts | posts 19 to 49 with a place (9 to 49 without), plus about 1 per 2 authors; engagers 1 per page of up to 100 | authors yes unless `save: "skip"`; engagers always |
-| Proof that lands names past clients | `bereach_find_people` with `likeCompanies` (companies like them, never them) | 4 / 11 / 49 for up to 10 / 25 / 100, plus 1 per 2 profiles read | yes |
-| Recently funded | `bereach_find_companies` with `filters.fundedWithinMonths`, then `bereach_find_people` with those companies and `perCompany` | companies 4 / 11 / 49 | companies no, people yes |
-| Named accounts | `bereach_find_employees`, or `bereach_find_people` with the company and a role | 4 for a quick read, up to about 50 | yes |
-| The list is built, a dated reason per person | `bereach_add_signals` (not a search) | it answers with its ceiling: information, run for the whole list without a yes | writes each person's reason on the row |
+| Card field or ask | Door | Saves to the list |
+|---|---|---|
+| Found by (titles, seniority) inside the ICP: always first for a persona short of people | `bereach_plan_searches`, then `bereach_run_searches` | yes |
+| Why now or Signal is a company event (a raise, a new executive) | `bereach_find_signals`: events first, read them, then resolve the chosen companies with the card's role | yes, at resolve |
+| Why now or Signal is a post on a topic | `bereach_find_posts` with `since`, `authorTitle`, `authorLocation`; then `bereach_collect_engagers` on the two or three best posts | authors yes unless `save: "skip"`; engagers always |
+| Proof that lands names past clients | `bereach_find_people` with `likeCompanies` (companies like them, never them) | yes |
+| Recently funded | `bereach_find_companies` with `filters.fundedWithinMonths`, then `bereach_find_people` with those companies and `perCompany` | companies no, people yes |
+| Named accounts | `bereach_find_employees`, or `bereach_find_people` with the company and a role | yes |
+| The list is built, a dated reason per person | `bereach_add_signals` (not a search), run for the whole list without a yes | writes each person's reason on the row |
 
 - Each door's people are one row on Plan and personas: persona, why them in plain words ("levée
-  récente", "ont réagi à un post sur ..."), found, credits. Never a tool name.
+  récente", "ont réagi à un post sur ..."), found. Never a tool name.
 - A signal lead is tagged `signal:<name>` and invited first; its event or post is its line.
 - Hiring and job ads are a weak signal: say so before running one. Events are reasons, never a count.

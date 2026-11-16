@@ -83,7 +83,7 @@ amber `pas de profil : N`. Keep on the row any fact settling the persona, dated 
 
 Only when the user asks for a score: `bereach_check_fit` with the `campaignId`, `icp` as the plan's ICPs in
 their words, `personas` as `"<short-name> (title, title, title)"` (3 titles at most). Tag from
-`fit.persona`; it hides and blocks nobody; say its cost before and what it spent after.
+`fit.persona`; it hides and blocks nobody.
 
 **Deliver: Who is who**. Sure rows need no yes; open rows are held and asked on Invitations to send, never
 a stop of their own. Its total is the count every later page reads.

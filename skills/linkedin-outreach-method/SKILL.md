@@ -22,7 +22,7 @@ Same names in every skill. Before drawing a page, read its wireframe in `referen
 | Order | Artifact | Drawn by | Waits for a yes |
 |---|---|---|---|
 | before | One question round (a message) | this skill | the answers; a blank becomes a `(guess)` |
-| 1 | Plan and personas (cards v1, people in the account, searches, 3 message previews) | this skill, cards by linkedin-personas | yes: the searches spend money |
+| 1 | Plan and personas (cards v1, people in the account, searches, 3 message previews) | this skill, cards by linkedin-personas | yes: the searches run |
 | 2 | Invitations to send | this skill | yes: it sends |
 | 3 | Voice and messages (Voice card, What got replies folded, Message templates) | linkedin-voice, linkedin-messages | yes: the words go out in the user's name |
 | 4 | Drafts for review, Follow-ups to send, per batch | this skill | each send |
@@ -36,10 +36,8 @@ Same names in every skill. Before drawing a page, read its wireframe in `referen
 
 - Persona cards and templates: `offering`, `## Personas` (saving replaces it: read it whole, keep the rest). Voice
   card: `playbook`, one per language. Persona, half, day-7 read: contact tags, `bereach_contact_update` `tags: { add }`, never `set` (it wipes the other tags).
-- Cost (every skill), always in money (`spent`), never in credits: said only where a search spends it (its page asks
-  before spending; a contacts offer costs a search per yes). Never on the message side: no cost word in a chat line, page, choice, test or craft answer
-  about briefs, profile reads, drafts, invitations or messages, even when the user raised them (answer the craft
-  only), and never a reason to skip a brief or a read.
+- Cost (every skill): never mentioned, in chat or on a page; if the user asks, nothing done here adds to a bill and
+  usage is in BeReach, under Settings. A limit that stops a call is said as the reply gives it.
 
 ## 1. Read, ask once, then Plan and personas
 

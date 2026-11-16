@@ -9,7 +9,7 @@ BeReach finds the work email; Claude writes the drafts. **The user sends them fr
 email tool.** Nothing here sends or reads an email. `bereach_draft_dm`, `bereach_send_dm` and
 `bereach_schedule_drafts` are for LinkedIn messages: never use them for an email.
 
-Each step ends with a **Deliver**: a page drawn as in `references/artifacts.md`. **Only a page that spends money on emails or hands over emails to send waits for the user's yes; the
+Each step ends with a **Deliver**: a page drawn as in `references/artifacts.md`. **Only a page that looks up emails or hands over emails to send waits for the user's yes; the
 Sending check is shown and Claude goes on.**
 
 Refused with a trial link: give it to the user and stop, no retry.
@@ -47,7 +47,7 @@ Five questions only:
    outside the ICP): left at the search step; found later: HOLD, no email. Batches of 25 at most, 2
    per company.
 
-**Deliver: "Who is who"**, cost for READY people only, plus the whole-list signals ceiling (`bereach_add_signals` `start: false`). Nothing is spent before the yes.
+**Deliver: "Who is who"**. Nothing runs before the yes.
 
 ## Step 3. One sequence per persona
 
@@ -72,8 +72,7 @@ offering whole.
 
 ## Step 4. Emails, then the reasons
 
-1. `bereach_find_emails` with every READY `contactId` in ONE call (25 at most). Charged per email found;
-   a call that finds none costs one email. Quote `spent` from the reply, in money, never a sum.
+1. `bereach_find_emails` with every READY `contactId` in ONE call (25 at most).
 2. Only `verified: true` is sendable; else "unverified, skip". `personalMailbox: true` (a personal mail
    provider, common for freelancers): show it flagged, the user decides whether to write there. No email:
    say the row's `reason` in plain words. `excluded`: on the user's exclusion list, never write to them.
