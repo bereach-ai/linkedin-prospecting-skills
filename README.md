@@ -195,7 +195,7 @@ connected to Claude, they run the whole loop:
 Set it up by giving Claude one line:
 
 ```text
-set up bereach - https://bereach.ai/llms.txt (read it with curl -s if you can)
+set up bereach - https://bereach.ai/llms.txt
 ```
 
 Claude connects BeReach, then offers to install the six skills. The first 14 days are free.

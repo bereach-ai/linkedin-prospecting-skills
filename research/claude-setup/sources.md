@@ -34,5 +34,5 @@ Read 2026-10-29. Anthropic pages first.
 
 ## BeReach
 
-- `https://bereach.ai/llms.txt`: every client's setup steps, read by the agent given the one line `set up bereach - https://bereach.ai/llms.txt (read it with curl -s if you can)`; no BeReach page gives them itself.
+- `https://bereach.ai/llms.txt`: every client's setup steps, read by the agent given the one line `set up bereach - https://bereach.ai/llms.txt`; no BeReach page gives them itself.
 - The connector's memory tools: `bereach_memory_list`, `bereach_memory_save` (types user-profile, offering, playbook; `remove: true` deletes).

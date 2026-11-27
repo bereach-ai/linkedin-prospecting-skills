@@ -17,11 +17,11 @@ Call `bereach_status`; if it answers, go to step 2.
 - A plan is required: give the link the reply names; with no link, the 14-day free trial at
   https://chat.bereach.ai/onboarding?funnel=people_search&from=landing, then test again (signing in again
   will not fix it).
-- No BeReach tool: set it up the one way BeReach supports, for every AI: read https://bereach.ai/llms.txt
-  word for word (with `curl -s` where you can run commands, since a page reader may summarize it) and follow its setup for where you run (a hosted Claude or ChatGPT: the human adds the connector; Claude Code,
+- No BeReach tool: set it up the one way BeReach supports, for every AI: fetch https://bereach.ai/llms.txt
+  and follow its setup for where you run (a hosted Claude or ChatGPT: the human adds the connector; Claude Code,
   Codex, Cursor: you add it and hand the human the sign-in link). No other setup steps, no /mcp unless llms.txt
   says so. If you cannot fetch it, give the human the line to paste in a new chat: `set up bereach -
-  https://bereach.ai/llms.txt (read it with curl -s if you can)`.
+  https://bereach.ai/llms.txt`.
 
 ## 2. Check the skills
 
@@ -29,7 +29,7 @@ Call `bereach_status`; if it answers, go to step 2.
    linkedin-outreach-method, linkedin-personas, linkedin-voice, linkedin-messages (cold-email on request).
    - claude.ai or a Claude Desktop chat: the human opens the Code tab of the Claude app on their computer
      (Pro, Max, Team and Enterprise plans), picks a folder and pastes: `set up bereach -
-     https://bereach.ai/llms.txt (read it with curl -s if you can)`. Or they upload one ZIP per skill, the skill folder at the ZIP's top, under
+     https://bereach.ai/llms.txt`. Or they upload one ZIP per skill, the skill folder at the ZIP's top, under
      Customize > Skills > "+" > Create skill > Upload a skill, all of them (they read each other's references),
      with code execution on.
    - Claude Code: copy each folder to `~/.claude/skills/<name>/` (all projects) or `.claude/skills/<name>/`
