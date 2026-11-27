@@ -27,7 +27,7 @@ Next: the audit
 
 Fields: connector state; one chip per skill; how you write per language, what you sell yes/no, persona
 cards count, who you reached before yes/no; the languages they prospect in.
-Flags: amber `connector missing` (with the one setup line, `set up bereach - https://bereach.ai/llms.txt`) · amber `plan needed` · amber
+Flags: amber `connector missing` (with the one setup line, `set up bereach - https://bereach.ai/llms.txt (read it with curl -s if you can)`) · amber `plan needed` · amber
 `skill missing: <name>` (needed before the first message, not for the audit) · amber `a few of your own
 sent messages to paste` (your voice only, the craft comes from the skills; asked once).
 

@@ -197,7 +197,7 @@ connecté à Claude, ils mènent toute la boucle :
 Pour l'installer, donnez une ligne à Claude :
 
 ```text
-set up bereach - https://bereach.ai/llms.txt
+set up bereach - https://bereach.ai/llms.txt (read it with curl -s if you can)
 ```
 
 Claude connecte BeReach, puis propose d'installer les six skills. Les 14 premiers jours sont gratuits.

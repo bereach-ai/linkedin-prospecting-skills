@@ -99,7 +99,7 @@ Install:
 - Team and Enterprise: an Owner adds a custom connector for the organization; each member then connects it.
 - No edit: remove and add again. "Allow always" only for tools you trust to run unsupervised.
 - BeReach gives none of these steps itself: its one setup, on every surface, is the line
-  `set up bereach - https://bereach.ai/llms.txt` given to the agent, and `llms.txt` holds each client's steps.
+  `set up bereach - https://bereach.ai/llms.txt (read it with curl -s if you can)` given to the agent, and `llms.txt` holds each client's steps.
 
 ## 7. Artifacts **[DOC]**
 
