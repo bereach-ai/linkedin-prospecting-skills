@@ -58,7 +58,7 @@ Si Claude vous demande d'ouvrir une nouvelle session, faites-le une fois, puis �
 ### 3. Tout agent qui lit les SKILL.md
 
 ```bash
-npx skills add bereach-ai/linkedin-prospecting-skills
+npx skills add bereach-ai/linkedin-prospecting-skills -g -y
 ```
 
 ### 4. claude.ai et Claude Desktop
@@ -248,7 +248,7 @@ service payant, avec 14 jours gratuits.
 <summary><b>Comment mettre à jour ?</b></summary>
 
 Plugin : `/plugin marketplace update bereach-skills`, puis `/plugin update linkedin-prospecting-skills@bereach-skills`
-(ou activez la mise à jour automatique de bereach-skills sous Marketplaces dans `/plugin`). Skills CLI : relancez `npx skills add bereach-ai/linkedin-prospecting-skills`.
+(ou activez la mise à jour automatique de bereach-skills sous Marketplaces dans `/plugin`). Skills CLI : relancez `npx skills add bereach-ai/linkedin-prospecting-skills -g -y`.
 À la main : récupérez la dernière version de ce dépôt et copiez à nouveau les dossiers de `skills/`.
 </details>
 

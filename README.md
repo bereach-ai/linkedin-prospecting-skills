@@ -57,7 +57,7 @@ If Claude asks you to open a new session, do it once, then write: `Start the Lin
 ### 3. Any agent that reads SKILL.md
 
 ```bash
-npx skills add bereach-ai/linkedin-prospecting-skills
+npx skills add bereach-ai/linkedin-prospecting-skills -g -y
 ```
 
 ### 4. claude.ai and Claude Desktop
@@ -245,7 +245,7 @@ service with 14 days free.
 <summary><b>How do I update?</b></summary>
 
 Plugin: `/plugin marketplace update bereach-skills`, then `/plugin update linkedin-prospecting-skills@bereach-skills`
-(or turn on auto-update for bereach-skills under Marketplaces in `/plugin`). Skills CLI: run `npx skills add bereach-ai/linkedin-prospecting-skills`
+(or turn on auto-update for bereach-skills under Marketplaces in `/plugin`). Skills CLI: run `npx skills add bereach-ai/linkedin-prospecting-skills -g -y`
 again. By hand: pull this repo and copy the folders in `skills/` again.
 </details>
 
