@@ -1,121 +1,91 @@
 ---
 name: linkedin-messages
-description: "Writes LinkedIn invitation notes, first messages and follow-ups: one template per persona, then per lead a real fact framing its offer. Use when messages sound generic or repeat the title."
+description: "Writes LinkedIn first messages, follow-ups and replies that open a conversation on what the person works on now and bring the offer only when welcome. Use for any LinkedIn message or reply."
 ---
 
 # LinkedIn messages
 
-Each message type has one recommended framework, written whole in the user's voice. Show
-the method on their own leads, never explain it. Each step ends on a page (`references/artifacts.md`).
-Starts from the Persona cards (linkedin-personas) and the Voice card (linkedin-voice), even provisional. A rule in Claude's memory that
-contradicts the Voice card loses (cleanup: bereach-setup).
+Anything beyond one message (a session's start, who waits, invitations): linkedin-outreach-method first.
 
-## Hard rules (only these hold a message)
+Everyone who accepted gets a message today. A first message opens a conversation about what the person is
+working on now: that aim, in their own words, is the reason to write, and the offer waits until they want
+it. Who is written to mattered more than how; the craft never holds a batch back.
 
-1. Nothing invented: no fact, date, tense, proof, figure, guessed feeling, claim about the user's work,
-   or offer the user never made. A proof only from the user's own words about a real customer. A
-   reply states no product, price or work fact the user did not give: ask the user. Never a placeholder
-   in a draft.
-2. The right person: `bereach_brief` for every person before every message, every option on (Step 3).
-   A draft only for a lead sure on Who is who; never someone already talking to the user, a customer or
-   a past client. Any reply from them or a colleague at their firm stops the sequence, except to a
-   colleague a reply names.
-3. Nothing is sent without the user's yes.
+## Rules (required)
 
-The user's rules: the craft upgrades every weak part of their message and keeps their voice: greeting
-and sign-off word for word, address form, pronoun, punctuation, words, Never list. Never a word on credits or cost, even when the
-user raised them. French: "vous" and "Bonjour Prénom," unless the Voice card says tu; in a reply, the
-form they wrote in. No em or en dash. No third party's data; no client named without consent. No legal,
-opt-out or data-source line (how they were found, where a fact came from); a referral the lead made is
-a tie, not one.
+1. **Brief first.** `bereach_brief` for each person before each message (their list's `campaignId`, no
+   `include`, `maxAgeDays` left alone). A brief that failed or holds nothing about them: say so in their row,
+   never a draft on a guess. Someone already written to gets a follow-up or a reply, never a first message;
+   any reply, theirs or a colleague's at the same firm, ends the follow-ups.
+2. **Nothing invented** about the person, the user or a customer: no fact, date, result, figure, feeling or
+   offer the user never gave. A site's figure is not proof; a customer is named only with the user's consent
+   and a result. No placeholder, no legal, opt-out or data-source line. Seller and offer: memory's
+   `offering` (linkedin-outreach-method, "Who the user is").
+3. **Never correct, explain or apologise** to a contact for an earlier message unless the user asks.
+4. **Their way of writing**: the saved `playbook`, read once (`bereach_memory_list`, `fullContent: true`);
+   else their greeting, address form and sign-off from their messages or the name they sign with, on every
+   draft (French: "vous" and "Bonjour Prénom,"; German: "Sie"). Their edits apply to the rest of the batch.
 
-## One framework per message type
+## 1. Their aim, first
 
-| Type | Framework | Why | Size |
-|---|---|---|---|
-| Invitation | Premise note (Holland) when a real fact exists, else no note | Accepted for a reason about them; asks nothing, so never a pitch | 200 characters or `notes.maxLength` |
-| First message | Premise first with the user's real offer (Holland; reciprocity) | A real reason about them, then what the user really offers, with an easy no | 2 to 4 full sentences |
-| Follow-up 1 | One real peer (Cialdini). No real customer result: poke the bear (Braun) | Something new; a similar peer is the best-supported lever | 1 to 3 full sentences |
-| Follow-up 2, the last | Detach: the offer again with a plain way out (Braun; Voss) | Makes no easy and closes the loop with respect | 2 short sentences |
-| Reply | FAB through "So what?", tied to their words (Rackham) | They already gave their attention; only a benefit tied to what they said moves it | Follows theirs |
+From the brief, one line per person, the table's first column: what they are trying to do now, in their
+words, with its date ("hiring a first sales rep, post of 12 Nov"). In order: something they wrote, said or
+commented, under 6 months; a dated event of theirs or their company's (new role, launch, raise, hiring);
+else "no aim found", and the first message uses their persona's moment line (`references/moment-line.md`).
+A post of their company page, a colleague's words or a profile line is not their aim. They reacted to the
+user's own post: `references/reacted-to-your-post.md`.
 
-Before writing or judging, read `references/frameworks.md` (the type's card; Levels of
-awareness for the persona's Awareness line) and the type's file (`references/invitation-note.md`,
-`first-dm.md`, `follow-ups.md`, replies included). A draft names its framework, and why it fits, only when
-it visibly applies it. Sequence: invitation, first message, two follow-ups, stop at the first reply (five
-messages: `references/sequence-5.md`).
+## 2. The conversation, turn by turn
 
-## Size: a range the parts fill, never a target to pad or squeeze to
+| Where it stands | The message | Never |
+|---|---|---|
+| **First message** | Their aim, named by its content, the tense true to its date; one short question on that aim they can answer in a line (how it goes, what comes next, what decides it). 2 or 3 sentences | The product, the offer, a call, a link, who the user is or helps, praise alone, a generic question ("how do new clients find you?") |
+| **They answered** | Their question first, answered plainly from memory only (who you are: one sentence; what memory does not hold is asked of the user, never guessed). Then what they said, in a few of their words, and one follow-up question on the part that is hard or next for them | A pitch in answer to an answer; two questions; a question dodged |
+| **They named a need the offer meets**, said or implied (stuck, no time, nobody to carry it), or two exchanges passed without one | One sentence tying their words to what the user does; a permission question with an easy no ("Want me to show you how? No problem if not.") | The offer before the yes; a third question in a row about them |
+| **They said yes, or asked for it** | The smallest real thing the user offers that fits what they said (memory `offering`: an example, a sample, a call), one next step as a yes/no question. The price only if asked, from memory | Features nobody asked about; a call when something smaller would do |
+| **Not now / no** | Not now: thanks, ask when, tag `back:YYYY-MM`. A plain no: nothing more; `doNotContact` when they ask | Arguing; one last pitch |
 
-Write the framework whole in full, native sentences. Cut a whole idea, never the grammar: no verbless
-opener, no colon joining two clauses, no statement that turns into a question, no clipped sentence. Past about 500
-characters a message reads long. Under a hard limit (the note), say the full framework does not fit and
-send no note. Characters are counted only for the note, as the prospect gets it
-(`{Prénom}` as 10, a line break as 1).
+The conversation may never reach the offer: that is fine, and never forced. Replies in detail, objections
+and referrals included: `references/replies.md`.
 
-## The offer
+## 3. Follow-ups, when they are silent
 
-The offer is one the user already made in a message, or one a prospect asked for in a reply. None exists:
-ask the user once; meanwhile the message ends on their proven ask, else one plain question tied to their
-fact. Never propose a study, estimate, audit or map the user has not offered. Never a case study, demo,
-call or discount.
+Two, 4 then 6 days after the previous message, never asked about. Each brings one new angle on the same aim
+(a thought from their field, an easier question, something useful offered by permission) in 1 or 2
+sentences; the last closes the loop with an easy no. Never "just checking in", never the offer pushed, never
+a pitch the conversation has not earned. Who is due and other rhythms: `references/follow-ups.md`.
 
-## Judge, then upgrade
+## 4. Check the batch once (required)
 
-Judge every part of the chosen framework, the user's own words included. Rewrite every failing part in
-ONE recommended version in their voice; each change names its principle. No "keep as is".
-Read aloud: a sentence read twice is rewritten. Asked for best practice: the same verdict and version.
+Before showing, one pass, these six by name; fix what fails.
 
-## Step 1. Read what exists
+1. **Only them**: the first sentence, with another name on it, would no longer make sense.
+2. **Nothing invented**: every fact about them is in their brief, dated and theirs (not a colleague's, not
+   their company page's); every word about the user, a customer or a result is in memory or their words.
+3. **No pitch before the yes**: no product, offer, call or link in a first message or a follow-up, nor in a
+   reply before they named a need and said yes, or asked.
+4. **One question**, about them, answerable in a line.
+5. **Varied**: never the same opening in every draft, nor more than one thanking for the connection in any
+   language; no two closing questions share their first six words.
+6. **Theirs**: greeting, address form and sign-off as the user writes; the language of the person it goes
+   to; no em dash, blank or bracket.
 
-- `bereach_memory_list`, `fullContent: true`: type `offering` (Persona cards, validated templates) and
-  type `playbook` (the Voice card per language; several: ask which).
-- What got replies (linkedin-outreach-method): evidence, never a template to keep.
-- `bereach_status`: `connections.trend` (null under ten sent: "not enough yet"), each account's `notes`.
+## 5. Show, then put them in BeReach
 
-## Step 2. One template per persona and type
+The table: their aim, name, the message in full as it will be sent; 10 rows, the rest counted ("N more are
+kept"). Headings, the lines around it and every sentence of yours in the user's language; only the messages
+in the contact's. More than about 10 drafts: also a page (`references/pages.md`). The answer ends on one
+question that approves them all ("Send all 16? Name any to drop."). A yes names sending: "looks good" or
+"go on" sends nothing, and "do not send" holds until the user says send.
 
-Fill the type file's parts from the persona card. Fixed words plus
-two slots: `{fait}` and the offer's object it frames. Each persona carries ONE moment line, a situation of
-their work they would recognise, for leads with no fact under 6 months; a slot reads right whatever
-fills it. Deliver "Message templates", then `bereach_memory_save` type `offering`.
+- **First messages**: `bereach_draft_dm` per person (`contactId` copied exactly; `null`: save them with
+  `bereach_get_profile`). On the yes, `bereach_approve_drafts` for all, edits in `editedMessages`; a message
+  leaves once its person is connected. Then `bereach_outbox` once: a row cancelled as not part of the list
+  goes with `bereach_send_dm` once they are connected.
+- **Follow-ups and replies** are not drafted in BeReach: shown, then on the yes `bereach_send_dm`, one per
+  person. `queued` with `sendsAt`: tell the user when, never send again.
+- A draft asked again returns the old one (duplicate: true): change its words with bereach_approve_drafts and
+  editedMessages alone, which keeps it waiting, or cancel it and draft again.
+- LinkedIn not connected: the sends refuse with a link; give it once, and still write and show the drafts.
 
-## Step 3. The fact per lead
-
-`bereach_brief` for every person before every message: it settles who is who, the current
-company and past conversations. No `include`, `campaignId` of the list, `historyVerbatim` 200,
-`maxAgeDays` left at its default: the brief reads the conversation anew every call. The type is decided BEFORE the brief, from `bereach_inbox`
-and the user's samples: anyone already written to gets a reply or follow-up. No word of a reply exists
-before the brief has returned their last message; it answers what they wrote, and a politeness reply
-gets one short real next step chosen after reading.
-A whole list: `bereach_add_signals`, then `start: false` (its `list_url` in the page footer), then
-`bereach_contacts` (`campaignId`, `sortBy: "whyNowAt_desc"`).
-
-Pick ONE fact: something they wrote or said, then something
-they shared, then another dated fact under 6 months, else the moment line. Use it only if it ties, as
-they meant it, to why the user writes, and add one clause on why it matters to them. The tense matches
-the date. After a note, the first message opens on a second fact, the consequence
-or the offer's reason, never the note's line.
-
-Never a fact from their own sales pitch, a goodbye or job-change note, or a personal topic (health, family);
-a reply they wrote under their own post is their own post. Before showing a batch, read the drafts side by
-side: an opening or a turn of phrase several drafts share reads as machine-written; rewrite it.
-
-## Step 4. Show
-
-**Deliver: "Drafts for review"**: 3 real rendered examples, then only rows that need a decision (TO FIX
-only for what only the user knows). Every draft is created with `bereach_draft_dm`. The 3 previews on
-Plan and personas (linkedin-outreach-method) pass Steps 3 and 4; never drafted, queued or sent.
-
-## Step 5. Put the approved drafts in BeReach
-
-- Approve no message naming an offer the user never made.
-- **Invitations** (`references/invitation-note.md` read first): `bereach_connect`. With no note, one call
-  per half. With a note, one call per lead, because a call's note is one text for everyone in it. A
-  note left off: tell the user word for word.
-- **First messages**: the Step 4 drafts (`contactId` from the contacts or the brief; `null`: save first with
-  `bereach_get_profile`), then `bereach_approve_drafts` (edits in `editedMessages`) once the person reads `connected`
-  in `bereach_contacts` (`campaignId` of the list, `outreachStatus: "connected"`) (`references/first-dm.md`,
-  When). Never promise a send time.
-- **Follow-ups and replies are not queued**: `bereach_inbox` each working day, **Follow-ups to send**
-  (`references/follow-ups.md`), `bereach_send_dm` on the yes, never two in one visit.
+Not for cold email: the cold-email skill. An invitation note, only when asked: `references/invitation-note.md`.

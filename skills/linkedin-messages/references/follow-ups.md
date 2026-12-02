@@ -1,45 +1,61 @@
-# Follow-ups and replies
+# Follow-ups
 
-Each one goes out as SKILL.md Step 5 says, after about 3 to 4 days, then 5 to 7 (practice). Never assume they bought or
-started anything. No "just checking in", no guilt, no fake urgency. Each recalls their fact in a few words.
+## The sequence
 
-## Follow-up 1
-Framework: one real peer (Robert Cialdini), only when the card's Proof says in the user's words what
-changed for that customer. A Proof that only says who the customer is has no result: poke the bear (Josh Braun).
-Why: a follow-up brings something new; one similar, real peer is the best-supported lever.
-Parts: 1. one real customer like them and what changed with the user (a card Proof line in the user's
-words; it says only what the user said changed, no inferred step); 2. the first message's offer again, named in words, tied to their fact, as a yes/no question.
-Poke: 1 becomes one neutral question on the cost of how they work today; the offer follows as a plain
-sentence.
-Shape: "Hi [Name], [a customer like you] [what changed for them] since [they worked with us]. Shall I
-send you [the offer] for [their fact]?"
-Never "want to see how?" or any demo ask; never a case study pasted in; never a site or deck figure.
-Size: 1 to 3 full sentences; shorter bumps get more replies.
+Applied without asking: **two follow-ups, about 4 days after the first message and 6 days after the
+first follow-up, then stop. Any reply stops it.**
 
-## Follow-up 2, the last
-Framework: Detach (Josh Braun; Chris Voss).
-Parts: 1. the offer in its own sentence, tied to their fact; 2. one question with a plain way out.
-Shape: "Hi [Name], I can prepare [the offer] for [their fact]. Shall I send it, or would you rather I
-leave it there?"
+- The first time follow-ups are proposed, say it in one line: "I follow up twice, at 4 and 6 days; tell me
+  if your case needs another rhythm." Never a question round, and the drafts are shown in the same answer.
+- Read memory first: `offering`, a section headed `## Sequence`. It exists: follow it instead.
+- The user states another rhythm, at any time: follow it from then on and save it. `bereach_memory_save`
+  with `type: "offering"` replaces the whole entry, so read it in full, keep everything, and add or replace
+  the section `## Sequence` (follow-ups, days, stop, the date). Nothing is saved while the default applies.
 
-## Replies
-Framework: FAB through "So what?" (Neil Rackham), tied to their words.
-Parts: 1. answer exactly what they asked or objected, naming their own words; 2. what that changes for
-them, one sentence (a real peer only if it fits this reader); 3. ONE next step as a yes/no question.
-Shape: "Hi [Name], unlike [what they named], [what changes]. [What that means for their week]. Shall I
-[one next step]?"
-Size follows theirs, in full sentences, never cut to their sentence length. A plain no: no reply
-proposed, the sequence stops.
+Why this default (to say only when the user asks):
 
-A deferral ("not now", "later", "send me some information" with no word on their own case) is never a
-yes and gets no FAB. Information: one question on what they would want it for, or the offer if the first
-message named one; never a document the user does not have. Not now: one short thanks and one question on
-when to come back; the date they give goes on the contact as a tag (`bereach_contact_update`,
-`tags: { add: ["back:YYYY-MM"] }`), and nothing is sent before it, no nurture sequence. From the first
-working day of that month, `bereach_contacts` with `tag` `back:YYYY-MM` lists who is due: each goes on
-Follow-ups to send, `bereach_brief` first, one message tied to what they said.
+- Few people silent after a first message ever get a second one: the gap is that follow-ups are not
+  sent, not how they are tuned.
+- Sellers' data on LinkedIn campaigns: three messages in all got the most replies, more got fewer. A
+  seller's own figures, not a controlled test.
+- The days are practice; nobody measured them.
 
-"Not me, ask [colleague]": one sentence of thanks, nothing else asked of them; no name given, one question
-on who owns it. The named colleague is a new lead: `bereach_brief` first, then a first message whose line 1
-says who pointed the user to them, in the referrer's own words, never stretched. Nobody else at that firm
-is written to.
+When a case deserves another rhythm (a reference for when the user raises it, never a question to ask;
+judgment from practice, not measured):
+
+| Their case | Lean |
+|---|---|
+| A large or slow purchase, senior readers | Wider gaps (7 to 10 days); a third follow-up is reasonable |
+| A small or local purchase, or people who already reacted to the user's posts | One follow-up, sooner |
+| The user wants as few messages as possible in their name | One follow-up, the way out in it |
+
+## Who is due
+
+- `bereach_contacts` with `outreachStatus: "dm_sent"` (first message sent) or `"followed_up"`,
+  `sortBy: "lastContactedAt_asc"`. `bereach_brief` for each: the conversation says how many messages went
+  and when. Due means silent for the sequence's days since the previous message.
+- Anyone who answered, or whose colleague at the same firm answered, is out, except a colleague the answer
+  names. Someone past the last follow-up is left alone.
+- Write them in the session they come due, without being asked. Follow-ups are not drafted in BeReach:
+  show them as one table, then `bereach_send_dm` on the yes, one message per person.
+
+## How to write each one
+
+A follow-up keeps the conversation on their aim; it never re-pitches. Each one:
+
+- recalls their aim in a few words and brings one new angle on it: a thought from their field, a question
+  easier to answer than the last (yes or no, or a choice of two), or something useful offered by
+  permission ("Want the checklist I use for that? No problem if not.");
+- the last one, whatever its number, closes the loop with an easy no and names no offer unless they
+  already asked about it;
+- is 1 or 2 sentences and ends on one question.
+
+Never "just checking in", guilt or urgency; never assume they started or bought anything; never a case
+study, a demo or a call, a customer result or a figure from a site or a deck. A customer result is for the
+offer, once they said yes to seeing it.
+
+**Illustrations, never to copy** (invented):
+- After a first message on their post about hiring a first sales rep: "Hi Sam, one thing I keep seeing with
+  a first rep: the first month goes on finding who to call. Is that planned for yours, or left to them?"
+- Last: "Hi Sam, I'll leave it here. If the rep's first weeks ever come up, I'm glad to share what I've
+  seen work; no answer needed otherwise."

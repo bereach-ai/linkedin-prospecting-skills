@@ -1,14 +1,15 @@
-# The invitation note
+# The invitation note (optional)
 
-Framework: premise (Becc Holland), the only note. One call per lead, only when the lead has a real fact
-under 6 months (something they wrote, shared or engaged with). No real fact: no note. Free accounts: 3
-notes a month (`notes`).
-Why: a stranger accepts for a reason about them, and a note asks nothing.
-Parts: 1. their real fact, a post named by what it said (its month only when natural); 2. who writes, in
-a few words, said as what they do for people like the reader, never a verb about connecting tools; 3. why
-that fact made them want to connect. Each part names something concrete, never "the topic".
-Shape: "Bonjour {Prénom}, [their fact]. [Who writes], [why that made me want to connect]."
-Each note is written for its person with their real first name in place of `{Prénom}`: no blank ever reaches a draft. Never claim a shared trade the facts do not show. Vary the closing
-line between notes.
-Size: 200 characters (or `notes.maxLength`), red over. Never an offer or a question in a note.
-Never: a pitch, a link, a product name, a category label, a generic compliment in place of the why.
+Off by default: invitations with a note were accepted as often as those without. Write one only
+when the user asks, and only for a person with a real fact under 6 months.
+
+- Limit: 200 characters, or `notes.maxLength` from `bereach_status`, counted as the person gets it (their
+  first name in, a line break as one). A free LinkedIn account adds a note to
+  3 invitations a month (LinkedIn Help, read 2026-10-29).
+- A call's note is one text for everyone in the call: a personal note means one `bereach_connect` call per
+  person, written from that person's `bereach_brief`.
+- Parts: their fact, named by what it said; who writes, in a few words; why that fact made the user want to
+  connect. Their real first name, no blank.
+- Never an offer, a question, a link or a product name: the note asks nothing.
+- The full note does not fit: send no note. Tell the user which people went without one.
+- After a note, the first message opens on something else: a second fact, or the reason for the offer.

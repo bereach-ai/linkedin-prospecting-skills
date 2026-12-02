@@ -1,120 +1,71 @@
 ---
 name: linkedin-personas
-description: "Builds 2 to 4 persona cards with the user and puts each lead in one. Use before writing to a new list, or when messages sound generic or repeat the job title."
+description: "Writes short, specific persona cards and the ICP (who, why now, offer, proof) so each kind of buyer gets its own message. Use when the user sells to several buyers or messages sound generic."
 ---
 
 # Personas
 
-The ICP (in the search plan) says which companies. A persona says which person inside them and what to say
-to them: a role in a situation, never a person with a life. The title finds the card; the card writes the
-message, never "I saw you are Head of X".
+Optional. It never comes before inviting people or writing to those who accepted: a user with one kind of
+buyer needs no card, and no card is needed for a first batch. Use it when the user sells to two or more
+kinds of buyer who would not get the same first message, or when drafts read alike whoever receives them.
 
-Blocks: **Persona cards v1** and **Who is who** on linkedin-outreach-method's Plan and personas
-page (its "3 premiers messages" band comes from the v1 cards at once, via linkedin-messages), Who is who
-again on Invitations to send; each its own page only when this skill runs alone. Before drawing a block,
-read `references/artifacts.md` (its section).
+What it rests on: expert practice (Goodwin's provisional persona: a few lines, marked as guesses; Revella:
+what makes them buy, not who they are; Chapman 2008: a description with many attributes matches almost
+nobody). No measurement shows that cards raise replies, here or elsewhere. So cards stay short and cost the
+user no question round.
 
-## Step 1. Read what exists
+## Write the cards from what exists (required when the skill is used)
 
-- `bereach_memory_list`, `fullContent: true`, for `offering` and `user-profile`; the offering's "Personas"
-  section is the starting point.
-- Their website, CRM (if a connector is there) and documents (`references/sources.md`); inside
-  linkedin-outreach-method, after its question round.
-- The search plan, if one was made here: each group (a role in one segment) goes
-  into the Found by of its card; groups that would get the same first message share one card, even across
-  segments; roles the plan guessed end in `(guess)`.
-- The account's untouched people, as linkedin-outreach-method split them (a few hundred per persona,
-  never every row): their real titles shape Found by.
-- What got replies, from linkedin-outreach-method (only with the user's yes): its "Their words" list seeds
-  Pain, Objection and Their words. Never read the same conversations twice.
+Read, ask nothing yet: `bereach_memory_list` with `fullContent: true` (`offering`, `user-profile`), the
+user's website, a CRM if a connector is there (read only, never written to; customers and open deals
+leave the list), the replies already in the inbox (`bereach_inbox`, then `bereach_brief` for the few who
+answered), and the titles and companies of the people already in the account.
 
-## Step 2. Draft the cards with the user
+One card per kind of buyer, 2 to 4 cards, each six lines:
 
-Asked in linkedin-outreach-method's one question round, only what Step 1 left empty or `(guess)`:
-1. Your best 3 customers: who signed, their title, what happened just before the yes?
-2. The "no" you hear most, and your answer to it?
-3. What have you already offered a prospect (a sheet, a plan, a sample of your work), and from what price?
+| Line | What goes in it |
+|---|---|
+| Who | The kind of company first, then the role; 3 to 6 titles a profile shows. A size or a place only as the user or a customer gave it |
+| Why now | What pushes them to act, and the public sign of it on a profile or a post |
+| Offer | Something the user already offered or a prospect asked for. Else empty |
+| Proof | One real customer case in the user's words. Else "none yet" |
+| Moment | One situation of their work they would recognise as theirs, said as a moment: the first sentence for anyone with no recent fact (linkedin-messages, its moment line card) |
+| Address | Greeting and address form as the user writes them; a word to avoid only when the user named it |
 
-Before drafting, read `references/persona-card.md` (Core, Rules) and `references/frameworks.md` (Which card
-field comes from which framework); the band names only a framework the cards visibly apply.
+- Every value that is not the user's words or a prospect's reply (a size band, a title, a trigger, a moment)
+  carries `(guess)` where it stands, and is never stated as fact in a message.
+- Two kinds of buyer that would get the same first message are one card.
+- Never age, gender, hobbies, school or a photo: a role in a situation, not a person with a life.
+- A customer is named only once the user says they may be.
 
-Draft 2 to 4 cards. Cards are short: a seller writes a message from them in one read. A line that is not the
-user's words or a reply ends in `(guess)`. Get right:
+The ICP is the company half, and it lives in the searches: the user's words and the cards' Who lines become
+the fields of `bereach_find_people` (titles, kind of company, size, places). Asked to show it, write it above the cards as values a search takes:
+kinds of company, size, places, each card's titles, who is left out, and the moments that put a company first
+(an order, never a filter).
 
-- Proof: a real case in the user's words. Unnamed, it needs no consent; a named client waits for the yes.
-  None given: "None yet", never a case Claude wrote, never a site or deck figure.
-- Offer: only one the user really made (a message, their own words) or a prospect asked for. None: empty,
-  the user is asked once; never a study, estimate, audit or map they have not offered.
-- The objection answer and price: the user's words only (no service, speed or result they never stated),
-  else an empty text field.
+Show the cards in the chat with, at most, the two questions whose answer nothing gave (usually the offer
+and a real customer case). The outreach goes on without waiting for the answers.
 
-**Deliver: Persona cards v1**, provisional by design; an answer given later is saved and the block
-republished in place.
+## Save them
 
-## Step 3. Save the cards
+`bereach_memory_save` with `type: "offering"`. It replaces the whole entry: read the existing text in full,
+keep it, and put the cards under a heading written exactly `## Personas`. Save only on a change.
 
-- `bereach_memory_save`, `type: "offering"`, only on a change. It replaces the whole entry: the full
-  existing text (or what they sell, from the question round) plus a `## Personas` section with every card
-  and any validated templates.
-- New titles or roles go to the next `bereach_find_people` search; a Why now, Signal or Proof picks its door in
-  linkedin-outreach-method's `references/search-doors.md`.
+## Who gets no card
 
-## Step 4. Put each lead in one persona
+The people the invitation step leaves out (linkedin-outreach-method: customers, the user's own team, students,
+anyone whose company or role is not one the user sells to) get no card and no first message: name them and
+why in one line, and write to them only if the user asks. A company just outside a size or place the user gave is said, never
+dropped. Nothing else holds anyone back: no card fits, or two do, they are written to all the same.
 
-Before sorting, read `references/persona-card.md` (ICP, plan groups and cards; More: Not this persona).
+## Put people in a card (optional)
 
-Untouched people first, then each search's, from the row (title, company, `whyNow`); no profile data:
-amber `pas de profil : N`. Keep on the row any fact settling the persona, dated (month and year).
+Only when the user wants each group's results apart: `bereach_contact_update` with every `contactIds` of one
+card and `tags: { add: ["persona:<short-name>"] }`, never `set`. The company decides first, then the title.
+Someone two cards fit is left untagged. A score per person only when the user
+asks for it: `bereach_check_fit`; it hides and blocks nobody.
 
-- Company first, then title: what the company sells and to whom puts it in or out of an ICP, then the title
-  picks the card. A title alone never puts someone out of scope while the company is unclear: `CHECK` until
-  the brief shows it.
-- One persona per lead. Two fit: the one whose Why now window the dated `whyNow` falls in, or whose ICP the
-  company is in, else `CHECK`. A batch rule for titles outside a card's Found by adds them to it on the
-  same rule row; else they stay `CHECK`.
-- `sure`: the title matches exactly one card's Found by and nothing puts the company outside its ICP. Enough to tag.
-- `CHECK`: two cards fit with nothing to split them, or the company is outside the ICP. No tag, no message
-  until the user picks; the others go on.
-- Out of scope (student, intern, side project, the sender's own profile, team or company, too big) stays
-  at the search step, never reappears. One added later: `HOLD`, no message; on the user's yes,
-  `bereach_contact_update` with the list's `campaignId` and `lifecycleStage: "rejected"`.
-- Tag: `bereach_contact_update`, all `contactIds` of one persona, `tags: { add: ["persona:<short-name>"] }`,
-  one short name per persona everywhere.
+## Learn from replies
 
-Only when the user asks for a score: `bereach_check_fit` with the `campaignId`, `icp` as the plan's ICPs in
-their words, `personas` as `"<short-name> (title, title, title)"` (3 titles at most). Tag from
-`fit.persona`; it hides and blocks nobody.
-
-**Deliver: Who is who**. Sure rows need no yes; open rows are held and asked on Invitations to send, never
-a stop of their own. Its total is the count every later page reads.
-
-## Step 5. Hand over to the messages
-
-linkedin-messages writes one template per persona from Why now, Pain, Proof, Objection and Offer,
-line 1 from the lead's brief (every person briefed before every message), else the moment
-line, never their title or headline. A reply asking for something is evidence for the Offer.
-
-## Step 6. Learn from results
-
-After 7 days linkedin-outreach-method draws **Results** per persona (tag `persona:<short-name>`,
-`bereach_inbox` for replies). Then, with the user, never on a partial read:
-
-- A line changes only when 2 or more replies say the same, quoted; every change names its source (a reply,
-  or "votre idée"). A new offer with no source is a question, never filled in.
-- Confirmed lines become `seen in N replies`; contradicted ones are rewritten; an answer is asked again only
-  when replies contradict it, and a new objection's answer is the user's.
-- Nothing confirmed, fixed or merged under 10 invited.
-- A change to Pain, Offer or the objection answer is queued as that persona's next test
-  (linkedin-outreach-method's measuring order), never edited live.
-- 0 replies on 8 or more first messages: the Why now check, then one plain change or a `pause`; the user picks.
-- After a rename or merge: one `bereach_contact_update` per persona, `tags: { add: [new], remove: [old] }`,
-  then save again (Step 3).
-
-**Deliver: Persona cards v2**, only the changed lines, one decision.
-
-## Never
-
-- Invent a pain, quote, proof, offer, tool, date or answer the user did not give and no reply or brief shows.
-- Quote a named customer before the user says they may be cited.
-- Use age, gender, hobbies, school, personality type or a photo to sort or to write.
-- Say where the data comes from or how people were found.
+A line changes only when two replies or more say the same; quote them. A new offer comes from the user or
+from what a reply asked for, never from Claude.

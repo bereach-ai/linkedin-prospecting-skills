@@ -8,7 +8,7 @@
 
 # Skills Claude pour la prospection LinkedIn
 
-**Six skills Claude qui trouvent les bonnes personnes, écrivent à chacune dans votre voix, et mesurent ce qui marche.**
+**Six skills Claude qui font de votre prospection LinkedIn des conversations : les bonnes personnes invitées, un premier message sur ce qui les occupe aujourd'hui, des relances qui font vivre l'échange, et votre offre seulement quand elle est bienvenue.**
 
 Les utilisateurs de BeReach obtiennent **65 % d'invitations acceptées, contre 21 % en moyenne dans le secteur**, et 22 % de taux de réponse sur les campagnes actives ([source](https://bereach.ai/fr/claude-skills-for-linkedin?utm_source=github&utm_medium=readme&utm_campaign=linkedin-prospecting-skills)). Ces six skills sont la méthode que nous avons construite sur ce travail.
 
@@ -22,66 +22,55 @@ Les utilisateurs de BeReach obtiennent **65 % d'invitations acceptées, contre 2
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-La plupart des prospections LinkedIn échouent de la même façon : les mauvaises personnes, un message qui récite
-leur intitulé de poste, et aucun moyen de savoir ce qui a marché. Ces skills donnent à Claude la méthode des
-meilleurs vendeurs. Claude range vos leads dans 2 à 4 personas, apprend votre voix à partir des messages qui ont
-déjà eu une réponse, écrit un modèle par persona avec un fait réel sur chaque personne, et lit les résultats à
-7 jours pour que chaque test soit meilleur que le précédent.
+La plupart des prospections LinkedIn échouent de la même façon : les mauvaises personnes, un pitch dès le
+premier message, et personne pour écrire à ceux qui ont accepté. Ces skills donnent à Claude la méthode des
+meilleurs vendeurs. Claude vérifie que chaque personne vaut une invitation maintenant, avec une raison datée
+quand il y en a une. Chaque personne qui accepte reçoit un premier message sur ce qui l'occupe, avec une seule
+question à laquelle on répond en une ligne. Deux relances font vivre la conversation, chaque réponse reçoit une
+vraie réponse, et votre offre n'arrive que quand la personne la veut. Si vous vendez à plusieurs types
+d'acheteurs, Claude écrit des fiches persona courtes et précises, et l'ICP qui va avec.
 
-**Rien ne part sans votre oui.** Vous validez chaque invitation et chaque message.
+**Rien ne part sans votre oui.** Un oui par lot : vous lisez les invitations ou les messages, retirez ceux que
+vous voulez, et validez le reste d'un coup. Claude vous parle dans votre langue, et écrit à chacun dans la sienne.
 
 ## Installation
 
-Choisissez-en une. La première est la plus rapide.
+Prenez la ligne qui correspond à l'endroit où vous utilisez Claude. Un seul chemin, sinon chaque skill se charge
+deux fois.
 
-**Ce qui marche sans BeReach :** les fiches persona et la carte de voix travaillent sur ce que vous collez, et
-chaque framework est dans les fichiers des skills, à lire et à réutiliser. Trouver les personnes, le fait sur
-chaque lead, l'envoi et les résultats à 7 jours demandent [BeReach](#encore-mieux-avec-bereach).
-
-Choisissez une seule méthode d'installation, pas deux, sinon chaque skill apparaît en double.
-
-### 1. Collez ceci dans Claude Code
-
-```text
-Installe les skills de prospection LinkedIn depuis https://github.com/bereach-ai/linkedin-prospecting-skills : clone-le dans un dossier temporaire, copie chaque dossier de son skills/ dans ~/.claude/skills/ (remplace toute ancienne copie du même nom), supprime le dossier temporaire, puis lance le skill linkedin-outreach-method.
-```
-
-Si Claude vous demande d'ouvrir une nouvelle session, faites-le une fois, puis écrivez : `Lance la méthode de prospection LinkedIn.`
-
-### 2. Plugin Claude Code
-
-```text
-/plugin marketplace add bereach-ai/linkedin-prospecting-skills
-/plugin install linkedin-prospecting-skills@bereach-skills
-```
-
-### 3. Tout agent qui lit les SKILL.md
+**Claude Code, Codex, Cursor et les autres agents.** Collez ceci dans votre terminal, ou demandez à votre
+assistant de le lancer :
 
 ```bash
 npx skills add bereach-ai/linkedin-prospecting-skills -g -y
 ```
 
-### 4. claude.ai et Claude Desktop
+Les six skills s'installent pour tous vos projets, sans question. La même ligne les met à jour.
 
-1. Activez **Settings > Capabilities > "Code execution and file creation"** ("Create and edit files" dans la nouvelle interface).
-   Sur Team ou Enterprise, un admin active d'abord les Skills et l'exécution de code dans **Organization settings > Plugins & skills**.
-2. Téléchargez ce dépôt et zippez chaque dossier de `skills/` séparément, avec le dossier à la racine du ZIP.
-3. Allez dans **Customize > Skills > "+" > Create skill > Upload a skill**. Envoyez les six, un ZIP par skill,
-   puis activez chacun : les skills lisent les références les uns des autres.
+**L'application Claude (web, ordinateur, téléphone).** Allez dans **Customize > Plugins > Add > Add
+marketplace** et collez :
 
-À la main dans Claude Code : copiez chaque dossier de `skills/` dans `~/.claude/skills/<nom>/` (tous les projets)
-ou `.claude/skills/<nom>/` (un seul projet).
+```text
+bereach-ai/linkedin-prospecting-skills
+```
+
+Puis ajoutez le plugin. Il se met à jour depuis ce dépôt, et arrive aussi dans Claude Code. Sur Team ou
+Enterprise, un admin doit parfois d'abord autoriser les marketplaces de plugins.
+
+**Ce qui marche sans BeReach :** les fiches persona et la carte de voix travaillent sur ce que vous collez, et
+toute la méthode est dans les fichiers des skills, à lire et à réutiliser. Trouver les personnes, lire ce qui
+occupe chacune, envoyer ce que vous validez et lire les réponses demandent [BeReach](#encore-mieux-avec-bereach).
 
 ## Les six skills
 
 | Skill | Ce qu'il fait |
 |---|---|
-| [**linkedin-outreach-method**](skills/linkedin-outreach-method/SKILL.md) | **On commence ici.** Mène toute la boucle : trouver, ranger par persona, votre voix, un modèle par persona, envoyer, mesurer acceptations et réponses à 7 jours. |
-| [linkedin-personas](skills/linkedin-personas/SKILL.md) | Construit avec vous 2 à 4 fiches persona et range chaque lead dans une. Une persona, c'est un rôle dans une situation, jamais un intitulé de poste. |
-| [linkedin-voice](skills/linkedin-voice/SKILL.md) | Apprend comment vous écrivez à partir de 3 à 5 messages envoyés, affine les points faibles, et vérifie chaque brouillon avec votre carte de voix. |
-| [linkedin-messages](skills/linkedin-messages/SKILL.md) | Écrit la note d'invitation, le premier message et deux relances : un framework par type de message, un fait réel par lead. |
-| [cold-email](skills/cold-email/SKILL.md) | Trouve les emails pro et écrit une courte séquence par persona, que vous envoyez depuis votre propre boîte. |
-| [bereach-setup](skills/bereach-setup/SKILL.md) | Vérifie la connexion et les skills, et nettoie les vieilles mémoires et consignes qui les contredisent. |
+| [**linkedin-outreach-method**](skills/linkedin-outreach-method/SKILL.md) | **On commence ici.** Ouvre chaque session sur ce qui attend : les personnes qui ont accepté sans message, les réponses, les relances dues. Puis choisit qui vaut une invitation maintenant, et demande un seul oui pour le lot. |
+| [linkedin-messages](skills/linkedin-messages/SKILL.md) | Écrit premiers messages, relances et réponses comme une conversation : ce qui occupe la personne aujourd'hui, une question, deux relances avec chacune un angle neuf, et l'offre seulement quand elle la veut. |
+| [linkedin-personas](skills/linkedin-personas/SKILL.md) | Quand vous vendez à plusieurs types d'acheteurs : une fiche courte et précise pour chacun (qui, pourquoi maintenant, offre, preuve), et l'ICP derrière. |
+| [linkedin-voice](skills/linkedin-voice/SKILL.md) | Apprend comment vous écrivez à partir de vos messages envoyés ou des brouillons que vous corrigez, pour que chaque brouillon sonne comme vous. |
+| [cold-email](skills/cold-email/SKILL.md) | Trouve les emails pro et écrit des emails courts et leurs relances, que vous envoyez depuis votre propre boîte. |
+| [bereach-setup](skills/bereach-setup/SKILL.md) | Branche BeReach, installe les skills, et nettoie les vieilles mémoires et consignes qui les contredisent. |
 
 Les skills s'appellent entre eux par leur nom. Vous n'avez qu'à lancer le premier.
 
@@ -94,55 +83,57 @@ Lance ma prospection LinkedIn. Mon site : [votresociete.fr].
 ```
 
 ```text
-Voici 4 messages LinkedIn qui ont eu une réponse. Apprends ma voix avec.
+Je suis de retour. On en est où ?
 ```
 
 ```text
-Fais les fiches persona des gens à qui je vends, puis range cette liste dedans.
+Écris aux personnes qui ont accepté cette semaine.
 ```
 
 ```text
-Écris l'invitation et le premier message pour chaque persona.
+Réponds à mes messages LinkedIn.
 ```
 
 ```text
-Montre-moi les brouillons de la semaine à valider.
+Qui dois-je inviter ensuite ?
 ```
 
 ```text
-Qu'est-ce qui a marché cette semaine, par persona ? Propose le prochain test.
+Voici 4 messages LinkedIn que j'ai envoyés. Apprends comment j'écris.
 ```
 
 ```text
 Écris une séquence de cold emails pour les personnes de ma liste.
 ```
 
-Préparez trois choses et le premier tour ira plus vite : votre site (ou deux phrases sur ce que vous vendez),
-vos 3 meilleurs clients et ce qui s'est passé juste avant leur oui, et 3 à 5 messages qui ont eu une réponse.
+Préparez deux choses et le premier tour ira plus vite : votre site (ou deux phrases sur ce que vous vendez), et
+ce que vos meilleurs clients demandaient juste avant de dire oui.
 
 ## Comment ça marche
 
-Chaque étape se termine sur une page. Seules les étapes qui envoient, dépensent ou fixent les mots envoyés en
-votre nom attendent votre oui.
+Chaque session commence par ce qui attend, en une seule réponse, sans question entre les étapes.
 
 ```mermaid
 flowchart LR
-    A[Trouver les bonnes personnes] --> B[Les ranger par persona]
-    B --> C[Apprendre votre voix]
-    C --> D[Un modèle par persona]
-    D --> E[Vous validez chaque message]
-    E --> F[Résultats à 7 jours]
-    F --> G[Prochain test : un seul changement]
-    G -->|le gagnant devient le modèle| D
+    A[Qui attend ?] --> B[Un premier message à chaque personne qui a accepté]
+    B --> C[Répondre aux réponses]
+    C --> D[Deux relances quand on ne répond pas]
+    D --> E[Inviter les personnes qui valent un message maintenant]
+    E -->|un oui par lot| A
 ```
 
-1. **Trouver.** Qui correspond à votre client idéal, en commençant par les personnes déjà dans votre réseau, puis de nouvelles recherches.
-2. **Ranger par persona.** 2 à 4 fiches. L'intitulé trouve la fiche ; la fiche écrit le message.
-3. **Votre voix.** Votre bonjour, votre signature et vos mots sont gardés. La technique affine ce qui est faible.
-4. **Un modèle par persona.** Chaque type de message a son framework. Chaque lead reçoit un fait vrai qui le concerne.
-5. **Vous validez.** Les brouillons arrivent par lots. Rien ne part avant votre oui.
-6. **Résultats à 7 jours.** Acceptations et réponses, comparées au même âge, par persona.
-7. **Prochain test.** Un seul changement à la fois. Le gagnant devient le nouveau modèle.
+1. **Qui attend.** Les personnes qui ont accepté sans recevoir de message passent d'abord : les réponses
+   viennent de là.
+2. **Une conversation, pas un pitch.** Chaque premier message nomme ce qui occupe la personne aujourd'hui, daté,
+   et pose une seule question à laquelle on répond en une ligne.
+3. **Les réponses.** Sa question d'abord, puis une question sur ce qui est difficile pour elle. L'offre vient
+   quand elle nomme un besoin et dit oui pour en entendre parler.
+4. **Les relances.** Deux, à 4 puis 6 jours, chacune avec un angle neuf. La dernière laisse une sortie facile.
+5. **Inviter.** Les personnes qui correspondent à ce que vous vendez, chacune avec une raison d'écrire
+   maintenant quand il y en a une, sans vos clients ni votre équipe.
+6. **Un oui par lot.** Vous voyez tout le tableau et le validez en une réponse.
+7. **Les résultats.** Après 30 premiers messages, Claude lit les chiffres et les mots des réponses, et change
+   une seule chose.
 
 ## Construit sur des preuves, pas sur des intuitions
 
@@ -187,12 +178,11 @@ Commencez par [method](research/method/README.md), [personas](research/personas/
 Les skills sont gratuits à lire, modifier et partager. Avec [BeReach](https://bereach.ai/fr/claude-skills-for-linkedin?utm_source=github&utm_medium=readme&utm_campaign=linkedin-prospecting-skills)
 connecté à Claude, ils mènent toute la boucle :
 
-- **Trouver les personnes de chaque persona**, chacune avec une raison de lui écrire maintenant, datée quand
-  il y en a une, sans vos clients ni vos concurrents.
-- **Envoyer ce que vous validez** : invitations, premiers messages, relances.
-- **Lire les réponses** pour que chacune reçoive le bon message suivant.
-- **Mesurer acceptations et réponses à 7 jours**, par persona, et garder vos fiches persona et votre carte de
-  voix d'une conversation à l'autre.
+- **Trouver les personnes qui valent une invitation**, chacune avec une raison datée de lui écrire maintenant
+  quand il y en a une, sans vos clients ni vos concurrents.
+- **Lire ce qui occupe chaque personne** avant d'écrire.
+- **Envoyer ce que vous validez** : invitations, premiers messages, relances et réponses.
+- **Garder vos fiches persona et votre voix** d'une conversation à l'autre.
 
 Pour l'installer, donnez une ligne à Claude :
 
@@ -209,32 +199,32 @@ Claude connecte BeReach, puis propose d'installer les six skills. Les 14 premier
 <summary><b>Faut-il BeReach ?</b></summary>
 
 Pour mener toute la boucle, oui. Sans BeReach, les fiches persona et la carte de voix travaillent sur ce que
-vous collez, et la méthode et les frameworks de messages sont dans les fichiers des skills, à lire et à
-réutiliser. Trouver les personnes, le fait sur chaque lead, l'envoi de ce que vous validez, la lecture des
-réponses et la mesure à 7 jours demandent BeReach.
+vous collez, et la méthode et les formes de messages sont dans les fichiers des skills, à lire et à réutiliser.
+Trouver les personnes, lire ce qui occupe chacune, envoyer ce que vous validez et lire les réponses demandent
+BeReach.
 </details>
 
 <details>
 <summary><b>Quel Claude faut-il ?</b></summary>
 
-Pour les skills : Claude Code, ou claude.ai et Claude Desktop avec n'importe quel abonnement et l'exécution de
-code activée (sur Team et Enterprise, un admin active d'abord les Skills). Pour BeReach : un abonnement Pro,
-Max, Team ou Enterprise. Les autres agents qui lisent les fichiers SKILL.md peuvent les charger avec `npx skills add` ; ils
-sont écrits et testés pour Claude.
+Claude Code, ou l'application Claude (web, ordinateur, téléphone) par ses plugins. Pour BeReach : un abonnement
+Pro, Max, Team ou Enterprise. Codex, Cursor et les autres agents qui lisent les fichiers SKILL.md les chargent
+avec la même ligne `npx skills add` ; ils sont écrits et testés pour Claude.
 </details>
 
 <details>
 <summary><b>Est-ce que les messages partent tout seuls ?</b></summary>
 
-Non. Chaque invitation et chaque message vous est montré d'abord et ne part qu'après votre oui.
+Non. Chaque invitation et chaque message vous est montré d'abord et ne part qu'après votre oui, un oui par lot.
+« Ça me va » n'est pas un oui pour envoyer : Claude attend que vous disiez d'envoyer.
 </details>
 
 <details>
 <summary><b>Quelles langues ?</b></summary>
 
-Les pages que Claude vous montre sont dans votre langue, et la carte de voix est gardée par langue : vous pouvez
-écrire à des leads dans plusieurs langues. Les skills vouvoient par défaut (vous en français, Sie en allemand)
-et passent au tu si le lead vous tutoie.
+Claude vous répond dans la langue où vous lui écrivez, quelle que soit celle de vos leads. Chaque message part
+dans la langue de la personne à qui il est destiné, avec le vouvoiement par défaut (vous en français, Sie en
+allemand).
 </details>
 
 <details>
@@ -247,9 +237,10 @@ service payant, avec 14 jours gratuits.
 <details>
 <summary><b>Comment mettre à jour ?</b></summary>
 
-Plugin : `/plugin marketplace update bereach-skills`, puis `/plugin update linkedin-prospecting-skills@bereach-skills`
-(ou activez la mise à jour automatique de bereach-skills sous Marketplaces dans `/plugin`). Skills CLI : relancez `npx skills add bereach-ai/linkedin-prospecting-skills -g -y`.
-À la main : récupérez la dernière version de ce dépôt et copiez à nouveau les dossiers de `skills/`.
+Installés avec `npx` : relancez `npx skills add bereach-ai/linkedin-prospecting-skills -g -y`. Installés comme
+plugin dans l'application Claude : les mises à jour arrivent seules. Comme plugin Claude Code : `/plugin
+marketplace update bereach-skills`, puis `/plugin update linkedin-prospecting-skills@bereach-skills`. Copiés à la
+main : supprimez d'abord les six dossiers, puis copiez à nouveau, sinon d'anciens fichiers de référence restent.
 </details>
 
 ## Historique des étoiles
@@ -263,7 +254,7 @@ Si ces skills vous aident à décrocher un rendez-vous, une étoile aide la pers
 ## Fait par BeReach
 
 BeReach trouve les bonnes personnes à contacter sur LinkedIn, chacune avec une vraie raison de lui écrire
-maintenant, et Claude écrit le premier message dans votre voix. Plus de 1 000 équipes nous ont rejoints cette année.
+maintenant, et votre Claude ouvre la conversation dans votre voix. Plus de 1 000 équipes nous ont rejoints cette année.
 
 Offert par Benjamin Benoudis, cofondateur de BeReach.
 [Essayez gratuitement pendant 14 jours](https://bereach.ai/fr/claude-skills-for-linkedin?utm_source=github&utm_medium=readme&utm_campaign=linkedin-prospecting-skills).

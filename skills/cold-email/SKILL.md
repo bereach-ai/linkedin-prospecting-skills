@@ -1,138 +1,96 @@
 ---
 name: cold-email
-description: "Writes cold emails and follow-ups for people in a BeReach list: finds work emails, one sequence per persona, drafts the user sends. Use for any cold email or email outreach."
+description: "Writes cold emails and follow-ups for people in a BeReach list: finds work emails, drafts the user sends from their own mailbox. Use for any cold email or email outreach, not LinkedIn messages."
 ---
 
 # Cold email
 
-BeReach finds the work email; Claude writes the drafts. **The user sends them from their own mailbox or
-email tool.** Nothing here sends or reads an email. `bereach_draft_dm`, `bereach_send_dm` and
-`bereach_schedule_drafts` are for LinkedIn messages: never use them for an email.
+BeReach finds the work email and Claude writes the drafts. The user sends them from their own mailbox or
+email tool: nothing here sends or reads an email. `bereach_draft_dm`, `bereach_send_dm` and
+`bereach_schedule_drafts` are for LinkedIn messages, never for an email.
 
-Each step ends with a **Deliver**: a page drawn as in `references/artifacts.md`. **Only a page that looks up emails or hands over emails to send waits for the user's yes; the
-Sending check is shown and Claude goes on.**
+The fast path: read the list, find the emails on one yes, show the drafts. The sending questions are asked
+once, beside the first drafts, never before them.
 
-Refused with a trial link: give it to the user and stop, no retry.
+## 1. Who (required)
 
-The web only teaches the user's trade; a vendor statistic never decides. Asked for best practice: a
-verdict per slot, then the upgraded email to validate.
+- `bereach_contacts` with the list's `campaignId` and `engaged: false`. Leave out, counted and not listed:
+  anyone marked do not contact, anyone tagged `cold-email`, customers.
+- What the user sells and to whom: `bereach_memory_list` with `fullContent: true` (`offering`, and
+  `playbook` for how they write). Missing: ask the one thing that is missing, not a questionnaire.
+- At most 2 people per company and 25 per batch.
 
-## Step 1. Sending check (once per user)
+## 2. Emails (required, waits for a yes)
 
-Five questions only:
+- On the user's yes, `bereach_find_emails` with every `contactId` in one call (25 at most).
+- Only `verified: true` is sendable. `personalMailbox: true`: show it flagged, the user decides. No email:
+  say the row's `reason` in plain words. `excluded`: never write to them.
+- A reply that stops part way or refuses: say it once as the reply gives it, with its link, and go on with
+  the addresses found.
 
-1. Which mailbox sends (work domain, not a free webmail)?
-2. Are SPF, DKIM and DMARC set? If unsure, say how to check (`references/deliverability.md`).
-3. How many cold emails a day? Over 50 per mailbox: too many.
-4. Which countries are the people in (sets the footer, `references/legal.md`)? Germany: left out unless the
-   user says otherwise. An EU country legal.md does not name: amber, check.
-5. Is tracking off (no open pixel, no wrapped links)?
+## 3. The emails (required)
 
-**Deliver: "Sending check".**
+`bereach_brief` for each person first (`contactId`, `campaignId`, no `include`). Then per person:
 
-## Step 2. Who, and why them
+- **Email 1**, 50 to 90 words: a dated fact about them under 6 months tied to why the user writes (else a
+  moment of their work they would recognise); who writes, name and trade in one clause; one yes/no question
+  naming an offer from the user's own trade that the reader keeps. No proof, link, image or attachment.
+  Subject of 1 to 5 plain words, never a fake "Re:". Its shape comes from what is known about the person,
+  one row, the first that fits:
 
-1. Read the list: `bereach_contacts` with the list's `campaignId`, `engaged: false` (a found `whyNow` is
-   a free dated reason). Drop do-not-contact people and anyone tagged `cold-email`,
-   silently (count only).
-2. Read what they sell: `bereach_memory_list`, type `offering`, `fullContent: true`. Its `## Personas`
-   holds the persona cards (each with Offer and Why now window).
-3. Read the voice card: `bereach_memory_list`, type `playbook`, `fullContent: true`, the one place for
-   writing rules (it wins on voice, the self-check on craft).
-4. Persona cards or voice card missing: build them first (linkedin-personas or linkedin-voice skill).
-5. Before sorting, read linkedin-personas `references/persona-card.md` (ICP, plan groups and cards).
-   Put each person in one persona, tag `persona:<short-name>` (`bereach_contact_update`, `tags.add`).
-   READY: title matches one card, company inside its ICP. CHECK: two cards fit or the company is outside;
-   no email lookup, brief or draft until the user decides. Out of scope (not this persona,
-   outside the ICP): left at the search step; found later: HOLD, no email. Batches of 25 at most, 2
-   per company.
+  | What the brief or the row gives | Shape of email 1 |
+  |---|---|
+  | A dated event under 6 months (`whyNow`) | Trigger, Think, Talk (Josh Braun's 4T): the event, one neutral question, who writes, one yes/no offer |
+  | Something they wrote or said | Premise, hook, ask (Becc Holland): their words and what they mean for them, who writes, one yes/no offer |
+  | A senior person, unclear who owns the subject | Referral ask (Aaron Ross): two lines, what it is about, are you the right person |
+  | A busy executive, an offer about their own case exists | Value offer: the useful thing in place of any meeting |
+  | Nothing personal | PAS, gently: the role's problem, what it costs, how it is solved; never a fake fact |
 
-**Deliver: "Who is who"**. Nothing runs before the yes.
+  `references/shapes.md` when a shape is used for the first time in a session: 4T and premise spelled out
+  with illustrations, the use-when limits of the others.
+- **Follow-up, day 4**, 20 to 40 words, as a reply in the same thread: one new angle or one real customer
+  case in the user's words.
+- **Last, day 8 to 14**, 15 to 30 words: the offer and a plain way out in one question.
+- This default is applied without asking; a rhythm the user states replaces it and is saved in
+  `offering` under `## Sequence`. Stop at the first reply, on any channel.
+- Nothing invented: no fact, figure, customer or offer the user did not give. The offer exists before the
+  send.
+- The footer for the recipient's country goes on email 1: `references/legal.md` when the first email to a
+  country is drafted (Germany is left out unless the user says otherwise).
 
-## Step 3. One sequence per persona
+Check the batch once before showing it, these six by name, fix what fails, no second pass:
 
-1. Open `references/frameworks.md` now, before writing a word (Default, Which shape when). Baseline: its
-   default (self-check, opening and ask) in the user's voice unless a row fits better, opening on a dated
-   fact from their brief, else a moment of their work. The user's own emails give the voice (address form,
-   greeting, sign-off, words), never the slots: keep a slot of theirs only where it passes the self-check,
-   rewrite every failing one with a framework named on the page, replies included. **The offer comes from
-   the user's own trade**, is kept by the reader (a sheet, a plan, a sample of their work; software: a free
-   audit or estimate of THEIR case, never a case study), exists before the send (no blank); an object a
-   past reply asked for works as the offer. Never offer to find contacts unless that is the user's trade.
-2. 3 or 4 emails (`references/sequence.md`), days 1, 4, 8, 14, step 2 a reply in the thread, each ending on
-   one yes/no question naming its object, the last offering the way out. ONE offer per sequence.
-3. Proof only in a follow-up, from a real customer of the user, else none. Never a claim about
-   the user's work, customers or results they did not give: ask.
-4. A `{why now}` slot in every template that reads right whatever fills it. No fact under 6 months: a
-   moment line. Two languages: same offer, same ask.
+1. **About them**: line one is their situation, not the sender, and recites no title or company blurb.
+2. **Nothing invented**: every fact is in the row or the brief, under 6 months; every word about the user,
+   a customer or a result is the user's own. Not there: the sentence goes.
+3. **No meeting**: no call, slot or demo in email 1; one yes/no question naming the offer.
+4. **Plain**: no link, image, attachment or tracking in email 1; subject of 1 to 5 words; within the sizes.
+5. **Varied**: no two emails of the batch share their opening words or their shape line for line.
+6. **Lawful**: a verified address, the country's footer on email 1, the opt-out line on each follow-up.
 
-**Deliver: "Message templates"**, one per persona, email 1 filled for one real person. After the yes, save it
-under that persona: `bereach_memory_save` type `offering` replaces the whole entry, so resend the Step 2
-offering whole.
+Short, about them and an interest ask is what large sending datasets share (sellers' data); nobody has
+compared the shapes.
 
-## Step 4. Emails, then the reasons
+Show the drafts as one table (name, address, subject, body). Beside the first batch, once: the sending
+check in `references/deliverability.md` (work mailbox, SPF and DKIM and DMARC, 20 to 50 a day, tracking off).
 
-1. `bereach_find_emails` with every READY `contactId` in ONE call (25 at most).
-2. Only `verified: true` is sendable; else "unverified, skip". `personalMailbox: true` (a personal mail
-   provider, common for freelancers): show it flagged, the user decides whether to write there. No email:
-   say the row's `reason` in plain words. `excluded`: on the user's exclusion list, never write to them.
-3. Nothing left to spend: give `topUpUrl` and the `note`, stop for the people left. Stopped part way by the
-   five-hour usage limit (`stopped`): say so once with `stopped.resetsAt`, and that money added by card at
-   `stopped.topUpUrl` is not held by the limit; the people left cost nothing.
-4. `bereach_brief` (`contactId`, `campaignId`, no `include`, `historyVerbatim` 200; `maxAgeDays` left at its
-   default, the conversation is read anew) for every READY person before each email to them,
-   batches included. For a whole list, `bereach_add_signals`, within the Who is who yes. Nothing usable:
-   a moment line, marked.
-5. Fill `{why now}`: one sentence giving the fact AND why it made the user write (the tie to the offer),
-   tense per its date (`references/frameworks.md`, Personal line rules). **Never invent a fact.**
+## 4. Hand over
 
-## Step 5. Drafts and review
+- The user approves, edits or removes rows, then sends from their mailbox.
+- `bereach_contact_update` for everyone handed over: `tags: { add: ["cold-email", "cold-email-YYYY-MM-DD"] }`,
+  never `set`.
+- Tell them once: found addresses they do not email are deleted; a hard bounce is never retried.
 
-Open `references/frameworks.md` again, then write each READY person's email 1 from the approved sequence
-plus their line. Self-check and fix every draft. An offer not deliverable now: block those rows.
+## 5. Replies
 
-**Deliver: "Drafts for review"**. The user approves, edits or removes rows.
+- Stop, unsubscribe, not interested: `bereach_contact_update` with `doNotContact: true`, and the user takes
+  them out of any running sequence the same day.
+- A positive reply the user pastes: `bereach_brief`, then answer what they asked with one next step.
+- Results are the user's own counts of replies. Never estimate a rate, never quote an open rate (opens are
+  mostly automatic loads), no rate under 10 sent.
 
-## Step 6. Hand over
+## Never
 
-**Deliver: "Ready to send"**, then:
-- `bereach_contact_update` on everyone handed over: `tags.add` `["cold-email", "cold-email-YYYY-MM-DD"]`.
-  Never `tags.set`; leave `notes` alone.
-- One line: own mailbox, 20 to 50 a day at most, tracking off, found addresses not emailed deleted
-  (`references/deliverability.md`, `legal.md`). A new list starts with one small batch whose bounces are read
-  before the rest; a hard bounce is never retried.
-
-## Step 7. Replies and results
-
-- Stop, unsubscribe, not interested: `bereach_contact_update` with `doNotContact: true`; the user removes
-  them from any running sequence the same day.
-- A positive reply (pasted by the user): `bereach_brief` first (`maxAgeDays` left at its default, the conversation is read anew); answer what they asked with one next step,
-  the same working day; a fact only the user knows is a blank, never invented.
-- Results: the user's own counts (mailbox, tool, CSV, pasted replies), never estimated. A rate counts only
-  batches 7 days past their first email; younger ones show "counting". No rate under 10 sent. One change per batch between two passing versions, within one persona. While a test runs, send
-  the version with more interested replies; a tie keeps the baseline.
-
-**Deliver: "Results"**.
-
-## Self-check (every draft)
-
-- [ ] No title, tenure, headline or company description recited; the fact is tied to why the user writes.
-- [ ] Fact in their row or brief, tense matching its date, under 6 months. Nothing invented, no figure
-      without a source, no guess in quotation marks.
-- [ ] Line one names their situation, not us; then who writes (name + trade noun, one clause); one offer from the user's trade, no
-      proof in email 1, one yes/no question naming it. No call, slot, meeting or vague wish.
-- [ ] No hedge, no guessed feeling, no thank-you or line that says nothing about them.
-- [ ] Email 1 body 50 to 90 words, follow-ups under 50 (footer not counted), personal line 240 characters at most.
-- [ ] Subject 1 to 5 words, no fake "Re:"/"Fwd:"; no buzzword; no link, image, attachment or tracking in email 1.
-- [ ] Native-grade language per the voice card. French: vous unless the card says tu or the person wrote tu
-      first; "Bonjour" capitalised with vous.
-- [ ] Country footer on email 1 (`references/legal.md`); follow-ups carry the opt-out line only (US: full
-      footer on every email).
-- [ ] 4 emails at most per person; never the same email to one company in the same week; no 3 drafts
-      share opening or shape (rotate the moment lines).
-
-## What not to do
-
-- Promise reply rates or quote open rates.
 - Send to a guessed or unverified address.
-- Write to anyone who asked to stop, on any channel, or anyone on HOLD.
+- Write to anyone who asked to stop, on any channel.
+- Mention cost unless the user asks.

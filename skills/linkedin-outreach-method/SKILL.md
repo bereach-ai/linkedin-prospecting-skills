@@ -1,135 +1,97 @@
 ---
 name: linkedin-outreach-method
-description: "Runs the whole LinkedIn outreach loop: find, sort by persona, voice, one template per persona, send, measure acceptance and replies at 7 days. Start here for any LinkedIn outreach."
+description: "Runs LinkedIn outreach with BeReach: qualifies who to invite, writes to everyone who accepts, follows up, answers replies. Use for any LinkedIn outreach, or when the user is back or asks what next."
 ---
 
 # Outreach method
 
-Goal: **acceptance rate and reply rate go up, week after week.** Each step ends on one artifact. Only a page that
-sends, runs searches or sets the words sent in the user's name waits for a yes (a brief never does); any other is shown and Claude goes on, saying in one line what it adds
-later.
+The loop: find people worth writing to now, invite them, open a conversation with everyone who accepts
+about what they are working on, follow up twice, and bring the offer once they want it. Replies come from
+writing to the people who accept: those who get no message do not reply. So nothing may delay a first
+message, and the user is never asked what BeReach already holds.
 
-Check first: `bereach_status` answers; if not, the bereach-setup skill, while the cards and voice go on. LinkedIn
-signed out: no `bereach_connect` or `bereach_draft_dm` (both refuse); the pages show the words, a reconnect asked once. Read saved
-rules once (memory, pasted instructions): an old ICP, role or size rule is a Plan and personas chip; any other that
-fights a skill or a card goes to What Claude knows, after the first invitations.
+## On every answer
 
-## The artifacts
+- **Language.** Every sentence of yours is in the language of the user's last message, whatever the tools
+  return (headlines, briefs, past messages, drafts); after a slip, come back to it. A message to a contact
+  is in that contact's language.
+- **One yes per batch.** Nothing goes out without a yes that names sending (send, approve, invite):
+  "looks good" or "go on" keeps working and sends nothing, and after "do not send" nothing goes until the
+  user says send. Everything shown is approved by one question at the end ("Send all 16? Name any to
+  drop."), never one question per message.
+- **Short.** A few lines on what was done and what waits, then the table: never a report. A page for more
+  than about 10 items, once drafts exist (the linkedin-messages skill's pages reference).
+- **Refusals.** Repeat the reply's own words once, with its link; never name a cause it does not give, never
+  call again hoping it passes. Never promise a send time or a usual delay: relay `sendsAt`.
+- A figure about this account comes only from its own tools, never from these skills.
+- Cost, limits and pace: when the user asks, nothing done here adds to a bill and usage is in BeReach under
+  Settings; they are not brought up unasked. Where the data comes from, when the user asks: public sources
+  and BeReach's own index.
+- A `contactId` only from the last `bereach_contacts` answer; on "no saved contact", read the person again
+  by name once. Tags with `tags: { add: [...] }`, never `set`.
+- Emails and phone numbers only when the user asks for them.
+- The connector does not answer: bereach-setup.
 
-Same names in every skill. Before drawing a page, read its wireframe in `references/artifacts.md` and its row in
-`references/frameworks.md` (Step to framework); ICP and persona words: `references/icp.md`.
+## Every session opens on what waits (required)
 
-| Order | Artifact | Drawn by | Waits for a yes |
-|---|---|---|---|
-| before | One question round (a message) | this skill | the answers; a blank becomes a `(guess)` |
-| 1 | Plan and personas (cards v1, people in the account, searches, 3 message previews) | this skill, cards by linkedin-personas | yes: the searches run |
-| 2 | Invitations to send | this skill | yes: it sends |
-| 3 | Voice and messages (Voice card, What got replies folded, Message templates) | linkedin-voice, linkedin-messages | yes: the words go out in the user's name |
-| 4 | Drafts for review, Follow-ups to send, per batch | this skill | each send |
-| 5 | Results, then Persona cards v2 (their words from replies) | this skill, linkedin-personas | the decision, the changed lines |
-| 6 | Next test | this skill | the one change |
-| after 2 | Go further (what improves next, which skill) | this skill | nothing |
-| after 2 | What Claude knows, only when a saved rule fights a skill or a card | bereach-setup | the deletes |
-| on | Overview, only when nothing waits elsewhere | this skill | nothing |
+This is also the answer to "I'm back" or "what now?": no menu. Read at once `bereach_status`,
+`bereach_memory_list`, `bereach_inbox`, and `bereach_contacts` three times: `outreachStatus: "connected"`
+(accepted, no message), then `"dm_sent"` and `"followed_up"`, both `sortBy: "lastContactedAt_asc"`. Never
+say nobody waits, or no follow-up is due, before they answer.
 
-## Where things are kept
+**Who the user is.** First messages name no offer, so they never wait for one. Memory holds no
+`offering`: in the answer with the first drafts, say in one line as whom you write and what you take them
+to sell, and ask for a yes or a correction; save it on the answer (`bereach_memory_save`,
+`type: "offering"`), and any offer stated later the same way. A profile or site may give the name, never
+the pitch, a claim or a figure; old sent messages may be someone else's. A reply that calls for the offer
+before it is known: ask the user, never invent it.
 
-- Persona cards and templates: `offering`, `## Personas` (saving replaces it: read it whole, keep the rest). Voice
-  card: `playbook`, one per language. Persona, half, day-7 read: contact tags, `bereach_contact_update` `tags: { add }`, never `set` (it wipes the other tags).
-- Cost (every skill): never mentioned, in chat or on a page; if the user asks, nothing done here adds to a bill and
-  usage is in BeReach, under Settings. A limit that stops a call is said as the reply gives it.
+Then, in one answer, with no question between the steps:
 
-## 1. Read, ask once, then Plan and personas
+1. **LinkedIn not connected**: the search and the qualified invitation table go on and are shown. Every
+   answer then ends on the same one next step, also when the user asks what else can be done or another step
+   is refused: connect LinkedIn, with the link the refusal carries, and what follows ("then I invite these 11
+   people"). Nothing else is offered or started meanwhile: no other search, no first message before an accept,
+   no cards, no emails; a refusal is quoted, never explained.
+2. **Accepted people with no message**: a first message on their aim to every one (linkedin-messages),
+   oldest accept first; keep all as drafts, show 10, count the rest.
+3. **Replies not answered**: an answer for each.
+4. **Follow-ups due**, two in all, 4 then 6 days after the previous message: draft them.
+5. **Invitations** (below): the answer ends on the invitation table with its dry run, even when no draft is
+   approved.
 
-The question round is the first message: only step 1 is read before it; briefs run as one batch.
+End on the one question that approves everything shown, in the user's language.
 
-1. `bereach_status`, BeReach memory and ONE count of the untouched people (`references/search-doors.md`, one call,
-   its total).
-2. At once ONE question round (one message): their website and documents, the linkedin-personas questions, may Claude read
-   their conversations, 3 to 5 messages that got replies, their languages, anything they would never write.
-   Unanswered ends in `(guess)`; an answer is one chip on the page.
-3. With the answers: their website, CRM and documents (linkedin-personas, Step 1; customers and open deals leave
-   the list), the searches you plan per persona (`references/icp.md`, From ICP to search), the untouched people split per persona (`references/search-doors.md`).
-4. Deliver **Plan and personas**: Persona cards v1 (linkedin-personas), the untouched people split per persona,
-   searches only for a persona short of a first week of invitations (read first: `references/search-doors.md`,
-   The doors; `references/icp.md`, From ICP to search),
-   then the band **3 premiers messages**: previews to 3 real leads, each fully briefed and checked (linkedin-messages, The fact per lead and Show). On the yes (no
-   search: at once): `bereach_find_people` once per planned search, the cards saved, sure rows tagged; the page is republished with what was found.
-5. Every filter answered (place AND size) applied; out of scope (student, own profile, side project, own team,
-   outside the ICP, judged on the company and never on a title alone) leaves with one grey line and never
-   comes back.
-6. A repeat search short of new people: one widening proposed, never waited on. A title that changes the role, or a
-   country where the card's busy months or Why now do not hold, is a new card (linkedin-personas), never in a running
-   test; a new range goes in the card's Found by. Run it at most a week before the invitations it feeds.
+## Invite (required)
 
-## 2. What got replies
+- 20 or more people never touched in the account: no search; read them (`references/search-doors.md`,
+  People already in the account). Fewer: `references/search-doors.md`, asking only what
+  the user's site, memory and words leave open.
+- **Worth writing to now** (pre-qualification), for each person before the table: the company fits what
+  the user sells (judged on the company), and there is a dated reason now, in this order: their own aim
+  (a post or comment of theirs under 6 months touching what the user solves), a dated event (new role,
+  their company's launch, raise or hiring: on a list, `bereach_add_signals`, then `bereach_contacts` with
+  its `campaignId` and `sortBy: "whyNowAt_desc"`), else fit alone. The reason is found before the table is
+  shown, never offered as a step after it; none found: "fit only", without apology. Invite in that order; a
+  thin or quiet profile goes after an active one. On a connected account, one line offers people chosen one
+  by one next time (authors of posts on the user's subject, people they name).
+- Table: name, role and company, the reason now (dated); `bereach_connect` with `dryRun: true`; no note
+  unless the user asks (the linkedin-messages skill's invitation note reference). On the yes, everyone in one
+  call, and one line: people who accept get their message at the next session, and coming back is what
+  brings the replies.
+- Leave out customers, people already in a conversation, the user's own team, students, do not contact,
+  and companies outside what the user sells to (judged on the company, never a title alone): name them in
+  one line.
 
-Once per pack, with the round's yes (`references/conversation-review.md`): it feeds the cards v1 and shows folded
-on Voice and messages.
+## Results, once 30 first messages are out
 
-## 3. Voice: the linkedin-voice skill's Voice card, first block of Voice and messages
+`bereach_status` `connections.trend` and the replies' own words (`references/measuring.md`). Change one
+thing, the first that applies: accepted people still unwritten; few accept, people chosen one by one and no
+thin profiles; few reply, who is written to and whether their aim was real and dated, not the wording;
+replies that never reach the offer, the permission question (linkedin-messages).
 
-## 4. One template per persona (the rule the other skills point to)
+## Only when the user asks
 
-The linkedin-messages skill writes per persona ONE first message and two follow-ups (and the note: its Invitation row), each
-in its type's framework and through its Judge, then upgrade (its `references/frameworks.md`
-and the type's file read first). The user's messages give the voice; the craft
-always comes from the pack, pro or novice.
-
-- **The upgraded message is the baseline at once**, proposed for validation (the user may correct words), never
-  beside a "keep as is". A reply never proves a slot (`references/measuring.md`, Past messages).
-- **A test compares two versions that both pass** (two offers, two angles), one slot changed. Never a test or a
-  choice framed by cost, never fact against no fact.
-- The offer: only one the user made (an answered message, their words) or a prospect asked for; none: Claude asks
-  once, meanwhile their proven ask, never a placeholder. Nothing invented about the user.
-
-Deliver **Voice and messages** after the invitations go; the user's yes to every fixed word saves both. The previews on
-Plan and personas need no yes; a draft put in BeReach waits for this one.
-
-## 5. Send
-
-Invitations, per persona, the account's untouched people first, found people only to fill the batch:
-1. Take out every held lead, every unsure one, a brief showing a role outside the ICP (one grey line), everyone already in a conversation or a past client (`bereach_inbox`,
-   `bereach_contacts`, the cards' Proof), matched on the profile in every spelling of its address. Settled minus set
-   aside (each lead once) equals invited; Claude recounts until it does.
-2. Split or not: expected first messages per half = (the persona's invited total x the acceptance of all accounts together) / 2
-   (`connections.trend`, the baseline, at 10 or more sent in 6 weeks, else 1 in 3). 30 or more: two halves, the pair of step 4; under the hoped gap's size (`references/measuring.md`): a
-   direction only, nothing asked. Under 30: the baseline alone.
-3. Halves: shuffle, alternate, tag `arm:<persona>:a` and `arm:<persona>:b`.
-4. A headline that does not say the trade in this persona's words: one proposal, never waited on.
-5. `bereach_connect` with `dryRun` true per half, then deliver **Invitations to send** with its two computed dates
-   (last batch, Results); a note test: each invitee briefed first (linkedin-messages `references/invitation-note.md`); no fact, no note. On the yes: halves interleaved; a half with notes is sent one call per lead, because a call's note is one text for everyone in it. A later accept joins the next period, outside the test.
-
-First messages, for each new batch of accepts (both halves, drafted and approved the same day):
-1. `bereach_brief` for every lead, every part on (linkedin-messages, The fact per lead). No fact under 6 months: the validated
-   moment line, the lead stays in its half. A signal lead gets its signal, both halves.
-2. `bereach_draft_dm` with the persona's template (linkedin-messages `references/first-dm.md` read first); deliver **Drafts for review**.
-3. On the yes: `bereach_approve_drafts` on READY rows, never for someone the connect skipped; track with
-   `bereach_outbox` and `bereach_invitations` direction `sent`.
-
-Day 7 of each batch: tag who answered, per half and persona, `read7:<batch>`; only then follow-up 1.
-Every working day `bereach_inbox` (free): an answer stops the sequence for that person and every colleague at the
-same firm, except a colleague the answer names (linkedin-messages `references/follow-ups.md`). Deliver **Follow-ups to send** each day something is due or an interested reply arrives: replies on top
-(linkedin-messages `references/follow-ups.md` read first), one block per batch, each person's `bereach_brief` read first, read again before each message (`maxAgeDays` left at its default, the conversation is read anew). `bereach_send_dm` on the yes.
-
-## 6. Measure at 7 days
-
-`bereach_status` `connections.trend` for all accounts together; per half or persona the `read7` tags only, never a count to
-date or a rate from `bereach_invitations` (`references/measuring.md`, The 7-day rule, The noise band). **Results** is drawn ONCE, on its date from
-Invitations to send; before, one Overview line, and Persona cards v2 and Next test wait (a fill-in search does not).
-One decision row per persona; later pages copy its figures, never a sum across personas.
-
-## 7. Decide, then change one thing
-
-Read `references/measuring.md` before calling a winner. A persona without halves gets a plain change or a pause
-(a new period, not a test); a pause stops new invitations and first messages, follow-ups already due still go. The
-user's stated busy months move the dates; a `(guess)` moves nothing.
-
-**Next test**: the first that applies in `references/measuring.md` (Choosing the next test), after Persona cards v2 has its yes; the winner
-is the new template; every new message passes the linkedin-messages chips.
-
-## Never
-
-- Never send a message, first, follow-up or reply, without the user's yes on that send's artifact.
-- Never import an industry benchmark as a target rate: beat your own baseline. Voice notes, video:
-  `references/advanced.md`.
+First messages approved before the accept, on a connected account (each leaves once its person accepts);
+two versions compared (`references/measuring.md`); buyer groups (linkedin-personas); their own way of
+writing (linkedin-voice). None of these comes before writing.
