@@ -245,7 +245,7 @@ given in chat, one line, when the step it belongs to is done.
 
 | Page | Link | Line |
 |---|---|---|
-| Plan and personas, after the searches | the `list_url` `bereach_run_searches` returned; none: https://chat.bereach.ai/search | Votre liste, avec les personnes trouvées |
+| Plan and personas, after the searches | the list link `bereach_find_people` returned; none: https://chat.bereach.ai/search | Votre liste, avec les personnes trouvées |
 | Plan and personas, no search ran | https://chat.bereach.ai/contacts | Tous vos contacts |
 | Invitations to send, Results | https://chat.bereach.ai/connections | Vos invitations, envoyées et acceptées |
 | Drafts for review | https://chat.bereach.ai/drafts | Lire, modifier ou approuver vos premiers messages |

@@ -31,7 +31,7 @@ summary). Ratings used everywhere here:
 | Sandler | David Sandler (1967 on) | Up-front contract, pain funnel from broad to personal | A permission line and one pain question; never free consulting in a DM | Practice | `bereach_brief` (history) before every reply |
 | Gap Selling | Keenan (2018) | Current state, future state, the gap; the problem identification chart | Name a current-state problem you can see from outside | Practice | `bereach_find_signals` (hiring, raise) as visible current state |
 | NEPQ | Jeremy Miner, 7th Level | Neutral tone questions; "safe no" asks ("Would you be opposed to...") | A no-oriented ask with an easy out | Practice; vendor claims only | `bereach_draft_dm` CTA wording |
-| ValueSelling | Lloyd Sappington 1991, Julie Thomas | Business issue, problem, value, power, plan | Lead with a business issue the role owns | Vendor (case numbers without method) | `bereach_plan_searches` roles that own the issue |
+| ValueSelling | Lloyd Sappington 1991, Julie Thomas | Business issue, problem, value, power, plan | Lead with a business issue the role owns | Vendor (case numbers without method) | `bereach_find_people` with the roles that own the issue |
 | Command of the Message | Force Management | Before scenario, negative consequences, after scenario, positive business outcomes, required capabilities, metrics | Write the "before scenario" of the persona in their words | Practice / vendor | persona card, `bereach_draft_dm` |
 | Josh Braun | Braun | Poke the bear: a neutral question on the cost of the status quo; permission; detach | One neutral question, no pitch, an easy no | Practice | `bereach_brief`, `bereach_draft_dm` |
 | Show Me You Know Me | Sam McKenna | An opening that only this reader would understand | The first line makes sense to nobody else | Practice; her 43% open, 20% reply is self-reported | `bereach_brief` (posts, comments) |
@@ -249,7 +249,7 @@ whose issue it is (power), which is a targeting question.
 
 **Evidence.** Vendor for outcomes; Practice for the model.
 
-**BeReach mapping.** `bereach_plan_searches` with the role that owns the issue; `bereach_find_employees` for the
+**BeReach mapping.** `bereach_find_people` with the role that owns the issue; `bereach_find_employees` for the
 other people in the decision.
 
 ---

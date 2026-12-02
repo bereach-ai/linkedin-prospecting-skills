@@ -20,7 +20,7 @@ read `references/artifacts.md` (its section).
   section is the starting point.
 - Their website, CRM (if a connector is there) and documents (`references/sources.md`); inside
   linkedin-outreach-method, after its question round.
-- The search plan, if `bereach_plan_searches` ran here: each group (a role in one segment) goes
+- The search plan, if one was made here: each group (a role in one segment) goes
   into the Found by of its card; groups that would get the same first message share one card, even across
   segments; roles the plan guessed end in `(guess)`.
 - The account's untouched people, as linkedin-outreach-method split them (a few hundred per persona,
@@ -56,7 +56,7 @@ republished in place.
 - `bereach_memory_save`, `type: "offering"`, only on a change. It replaces the whole entry: the full
   existing text (or what they sell, from the question round) plus a `## Personas` section with every card
   and any validated templates.
-- New titles or roles go to the next `bereach_plan_searches`; a Why now, Signal or Proof picks its door in
+- New titles or roles go to the next `bereach_find_people` search; a Why now, Signal or Proof picks its door in
   linkedin-outreach-method's `references/search-doors.md`.
 
 ## Step 4. Put each lead in one persona

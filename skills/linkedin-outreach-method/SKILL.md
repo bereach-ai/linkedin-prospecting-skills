@@ -49,12 +49,12 @@ The question round is the first message: only step 1 is read before it; briefs r
    their conversations, 3 to 5 messages that got replies, their languages, anything they would never write.
    Unanswered ends in `(guess)`; an answer is one chip on the page.
 3. With the answers: their website, CRM and documents (linkedin-personas, Step 1; customers and open deals leave
-   the list), `bereach_plan_searches` (free), the untouched people split per persona (`references/search-doors.md`).
+   the list), the searches you plan per persona (`references/icp.md`, From ICP to search), the untouched people split per persona (`references/search-doors.md`).
 4. Deliver **Plan and personas**: Persona cards v1 (linkedin-personas), the untouched people split per persona,
    searches only for a persona short of a first week of invitations (read first: `references/search-doors.md`,
    The doors; `references/icp.md`, From ICP to search),
    then the band **3 premiers messages**: previews to 3 real leads, each fully briefed and checked (linkedin-messages, The fact per lead and Show). On the yes (no
-   search: at once): `bereach_run_searches`, the cards saved, sure rows tagged; the page is republished with what was found.
+   search: at once): `bereach_find_people` once per planned search, the cards saved, sure rows tagged; the page is republished with what was found.
 5. Every filter answered (place AND size) applied; out of scope (student, own profile, side project, own team,
    outside the ICP, judged on the company and never on a title alone) leaves with one grey line and never
    comes back.

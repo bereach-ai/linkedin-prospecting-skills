@@ -116,12 +116,13 @@ qualification.
 
 ## Where it lives
 
-In the search plan (`bereach_plan_searches`), not in a saved memory:
+In the plan you show the user and the searches you run from it, not in a saved memory:
 - **Segments are ICPs**, in priority order: the first segment is the one the user wants reached first.
-- **On each segment:** kinds of company, size and places.
-- **Groups are roles** inside a segment, each with its variant titles.
-- **Offered values** (roles, kinds, places the plan proposes) are not searched until the user picks them.
-- **In an edit,** `icp` is a segment id.
+- **On each segment:** kinds of company, size and places: `filters.industry`, `filters.employees`,
+  `filters.location` and `filters.countryCode` of `bereach_find_people`.
+- **Groups are roles** inside a segment, each with its variant titles, in the market's languages:
+  `filters.title`, the most wanted first.
+- **Values you propose** (roles, kinds, places) are not searched until the user picks them.
 - **The persona cards** hold the message half (linkedin-personas); their Found by copies the plan's groups.
 
 ## Fields that earn their place
@@ -163,12 +164,12 @@ of every field together; a field that halves it and changes no decision goes.
 Work from the outside in (Bonoma and Shapiro): what a company page shows first, then what a profile
 shows. What only contact reveals is never a filter.
 
-| ICP or persona field | Where it goes in the search |
+| ICP or persona field | Where it goes in `bereach_find_people` |
 |---|---|
-| Kind of company | the segment's kinds |
-| Size | the segment's size |
-| Place | the segment's places (and the languages written there) |
-| Role | a plan group, with its title variants |
+| Kind of company | `filters.industry`, in the words such companies use about themselves |
+| Size | `filters.employees` |
+| Place | `filters.location` and `filters.countryCode` (the titles then in the languages written there) |
+| Role | `filters.title`, every title variant, the most wanted first |
 | Seniority | a loose check on the titles, not a filter on its own |
 
 **Titles are noisy evidence of a role:**
@@ -191,7 +192,8 @@ languages and in English. The persona is the job the person does; titles are onl
   rather than every field loosened at once.
 - **A small count:** ask whether it is a beachhead by choice (one tight ICP to win first) or an ICP
   narrowed by accident (a field nobody needed).
-- **Picks come from the plan's offered values**, so a widening stays inside what the plan can search.
+- **One widening is one more search:** another title variant, kind or place in its own call, so the user
+  sees what each move added.
 - A repeat search expects at most round 1's found minus who is already in the list (SKILL.md step 1).
 
 ## Negative ICP and Not this persona (defined in The words)

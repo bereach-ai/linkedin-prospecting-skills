@@ -30,7 +30,7 @@ A persona short of people: the doors below.
 
 | Card field or ask | Door | Saves to the list |
 |---|---|---|
-| Found by (titles, seniority) inside the ICP: always first for a persona short of people | `bereach_plan_searches`, then `bereach_run_searches` | yes |
+| Found by (titles, seniority) inside the ICP: always first for a persona short of people | `bereach_find_people`, one call per role and segment, the titles in `filters.title` | yes |
 | Why now or Signal is a company event (a raise, a new executive) | `bereach_find_signals`: events first, read them, then resolve the chosen companies with the card's role | yes, at resolve |
 | Why now or Signal is a post on a topic | `bereach_find_posts` with `since`, `authorTitle`, `authorLocation`; then `bereach_collect_engagers` on the two or three best posts | authors yes unless `save: "skip"`; engagers always |
 | Proof that lands names past clients | `bereach_find_people` with `likeCompanies` (companies like them, never them) | yes |
