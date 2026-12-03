@@ -12,10 +12,10 @@ frameworks, persona and buying-role sources). Where a point was re-checked live 
 
 ## Why this exists
 
-An audit found the ICP and persona words imprecise: the pack used "ICP" for companies only, while the product's
-search plan holds an ICP together with its roles, and "target", "group", "fit", "signal" and "card" each had three
+An audit found the ICP and persona words imprecise: the pack used "ICP" for companies only, while a search
+carries an ICP together with its roles, and "target", "group", "fit", "signal" and "card" each had three
 to five meanings across the skills (section 10 settles them). The fix keeps the pack's meaning and explains the product's shape:
-**an ICP is the company half of a plan segment; a plan group is the searchable half of a persona.**
+**an ICP is the company half of a search; the role searched is the searchable half of a persona.**
 
 
 ## The short answer
@@ -26,7 +26,7 @@ to five meanings across the skills (section 10 settles them). The fix keeps the 
 - **One ICP is a set of companies that get about the same value and are reached the same way** (Fuentes). If it
   cannot be written as a query, it is a description of a segment, not an ICP.
 - **Every field narrows, geometrically.** At 9 or more attributes, even the best 1% of descriptions matched
-  nobody in 5 of 6 real datasets (Chapman et al. 2008). Read what the whole plan returns, never a per-field count.
+  nobody in 5 of 6 real datasets (Chapman et al. 2008). Read what the whole search returns, never a per-field count.
 - **Timing is not fit.** Fit decides who is in; timing decides the order. Signals, triggers and Why now belong
   to ordering and to the opener.
 - **An ICP gives control over the list. Nobody has shown it raises replies.** No randomised comparison of a
@@ -53,11 +53,11 @@ No peer-reviewed or randomised evaluation exists for BANT, MEDDIC, MEDDPICC, CHA
 In the pack's words, after the 2026-10-30 decision:
 
 - **ICP** = the kind of company worth reaching (trade, size, place, at most one situation a company page shows).
-  In the search plan it is the company half of one segment.
-- **Segment** = one ICP as the plan holds it, with its roles (groups) attached. Plan order is priority.
-- **Plan group** = one job searched in one segment, with its title variants: the searchable half of a persona.
-- **Persona** = a role in a situation inside one ICP's companies. Its card holds Found by (searchable, copied
-  from plan groups) and the message half (Why now, Pain, Objection, Proof, Offer: never searchable).
+  In a search it is the company fields (kind of company, size, place).
+- **Segment** = one ICP searched with its roles. The order of the searches is priority.
+- **Role searched** = one job searched in one segment, with its title variants: the searchable half of a persona.
+- **Persona** = a role in a situation inside one ICP's companies. Its card holds Who (searchable: the titles
+  a profile shows) and the message half (Why now, Offer, Proof, Moment: never searchable).
 - **Buying group** = never a filter; it fills the card's "Who else decides".
 - **Qualification** = never a filter; no profile shows it.
 
@@ -143,7 +143,7 @@ Chapman, Love, Milham, ElRif and Alford 2008 (HFES 52nd annual meeting, pp. 1107
 | 9 or more attributes match nobody; 7 or more pass 0.3% in one dataset only | Chapman et al. 2008 | Measured ceiling of a conjunction |
 | "About five" fields or personas | Miller-Heiman "top five", ITSMA "three or fewer personas", Goodwin's merge rule | An unmeasured meeting point of three practitioner traditions |
 
-**Working answer: read the whole plan's count, never a per-field count.** A search returns a count, so every added
+**Working answer: read the whole search's count, never a per-field count.** A search returns a count, so every added
 attribute shows what it costs on screen. That is the one thing a search adds to Chapman's arithmetic.
 
 Related: Dolnicar, Grün, Leisch and Schmidt (2014), simulation, 70 to 100 data points per segmentation variable for
@@ -238,7 +238,7 @@ segmentation"). Chapman and Milham 2006: a persona cannot be falsified.
 - **Membership against order.** Fit decides who is in; timing decides the order. A triggered company that fails fit
   is still a bad company. A fitting company with no trigger is one you contact later. The pack's words: Why now
   (the kind of moment, on the card), trigger (the event in the world), signal (the dated public fact that shows it),
-  `whyNow` (one dated reason on one row). None of them is a plan field.
+  `whyNow` (one dated reason on one row). None of them is a search field.
 - **The 95:5 rule is a formula, not a measurement.** Dawes (Ehrenberg-Bass, 2021): one supplier change every five
   years gives 20% a year, about 5% a quarter. No dataset; Dawes calls it "a heuristic". Forrester (Arnold, 2025):
   "5% is too low on average across all B2B purchases". The usable part: ask how often the buyer buys X and derive
@@ -279,9 +279,10 @@ many titles.
 ## 10. The words, settled
 
 
-**The product's own shape, as the pack now explains it:** segments = ICPs; groups = roles (one job each, with title
-variants); plan order = priority; `icp` in an edit = a segment id. The plan has no signal, why-now, pain or
-situation field. Memory types are `user-profile`, `offering`, `playbook`, plus a legacy `icp` that can be removed.
+**The product's own shape, as the pack now explains it:** the ICP is the company fields of a search (kind of
+company, size, place); each role is searched with its title variants; the order of the searches is priority. A
+search has no signal, why-now, pain or situation field: dated reasons come from the signal tools. Memory types are
+`user-profile`, `offering`, `playbook`, plus a legacy `icp` that can only be removed.
 
 
 **Two pack texts reconciled.** "A full persona is the wrong ask" (from ITSMA's tiers) holds for choosing who to
@@ -289,8 +290,8 @@ find (that is a role filter), and a short, provisional, role-level card is right
 The short answer).
 
 **Is the role part of the ICP?** Kellogg says yes (one of four ICP elements); Gong, ITSMA and Wind and Cardozo say
-no. The pack's answer is a shape, not a vote: the role is not part of the ICP, but the plan carries the roles on the
-segment, so the two travel together in the search and separate on the card.
+no. The pack's answer is a shape, not a vote: the role is not part of the ICP, but a search carries the roles beside
+the company fields, so the two travel together in the search and separate on the card.
 
 ## 11. Frameworks, with their authors
 

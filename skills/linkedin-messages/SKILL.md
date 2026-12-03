@@ -84,8 +84,7 @@ question that approves them all ("Send all 16? Name any to drop."). A yes names 
 
 - **First messages**: `bereach_draft_dm` per person (`contactId` copied exactly; `null`: save them with
   `bereach_get_profile`). On the yes, `bereach_approve_drafts` for all, edits in `editedMessages`; a message
-  leaves once its person is connected. Then `bereach_outbox` once: a row cancelled as not part of the list
-  goes with `bereach_send_dm` once they are connected.
+  leaves once its person is connected.
 - **Follow-ups and replies** are not drafted in BeReach: shown, then on the yes `bereach_send_dm`, one per
   person. `queued` with `sendsAt`: tell the user when, never send again.
 - A draft asked again returns the old one (duplicate: true): change its words with bereach_approve_drafts and

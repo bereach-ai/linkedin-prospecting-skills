@@ -16,7 +16,7 @@ days), so the newest week never looks worst by accident.
 
 Three figures, one line each:
 
-1. Accepted people written to: `bereach_contacts` with `outreachStatus: "connected"` should read 0.
+1. Accepted people written to: `bereach_contacts` with `acceptedWaiting: true` should read 0.
 2. Accepted of invited.
 3. Replied of written to. A reply is any answer, so read the words: a question, a yes or a
    request is interest; a thanks or "not now" is an answer, not interest.

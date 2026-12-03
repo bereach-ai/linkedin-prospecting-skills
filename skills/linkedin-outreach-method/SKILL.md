@@ -36,8 +36,8 @@ message, and the user is never asked what BeReach already holds.
 
 This is also the answer to "I'm back" or "what now?": no menu. First note the language of the user's
 message, however short: the reads that follow are in other languages and never change it. Read at once `bereach_status`,
-`bereach_memory_list`, `bereach_inbox`, and `bereach_contacts` three times: `outreachStatus: "connected"`
-(accepted, no message), then `"dm_sent"` and `"followed_up"`, both `sortBy: "lastContactedAt_asc"`. Never
+`bereach_memory_list`, `bereach_inbox`, and `bereach_contacts` three times: `acceptedWaiting: true`
+(accepted, no message), then `outreachStatus` `"dm_sent"` and `"followed_up"`, both `sortBy: "lastContactedAt_asc"`. Never
 say nobody waits, or no follow-up is due, before they answer.
 
 **Who the user is.** First messages name no offer, so they never wait for one. Memory holds no

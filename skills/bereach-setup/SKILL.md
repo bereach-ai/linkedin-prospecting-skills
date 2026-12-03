@@ -40,7 +40,8 @@ without saying so.
    Settings > Your Claude > Manage (memory) and Instructions.
 2. List only the rules that contradict linkedin-messages or the saved voice, each with one verdict: delete,
    or move to its one home. Homes: how they write is the `playbook` (linkedin-voice); what they sell and the
-   persona cards are `offering`; who to reach is the searches (`bereach_find_people`), never a memory.
+   persona cards are `offering`; who to reach is the searches (`bereach_find_people`), never a memory (an old
+   `icp` entry is removed).
 3. One answer from the user settles the list. Nothing is deleted before it.
 4. Then: a BeReach entry is removed with `bereach_memory_save`, its type and scope, `remove: true`; never
    remove the only playbook before its replacement is saved. `offering` and `user-profile` replace the whole

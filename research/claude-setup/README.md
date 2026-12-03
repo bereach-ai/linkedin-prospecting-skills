@@ -105,8 +105,8 @@ Install:
 
 Artifacts are standalone documents, pages, dashboards or small tools Claude makes beside the chat. They need the
 same code execution capability, are kept in the Artifacts section of the sidebar, start private, and can be
-shared. This is where the pack's deliverables live (search plan, persona cards, voice card, templates, drafts,
-results): one artifact per step, reopened from the sidebar.
+shared. This is where the pack shows a long review (more than about 10 drafts or invitations, persona cards side
+by side): one page per review, updated in place, while the question stays in the chat.
 
 ## Evidenced vs folklore
 

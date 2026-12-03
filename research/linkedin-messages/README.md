@@ -204,8 +204,7 @@ as a lever.
 
 ## 6. The frameworks, applied to LinkedIn
 
-None has been tested against another. Each is a way to order the measured parts. Examples are in
-the linkedin-messages skill, `references/frameworks.md`.
+None has been tested against another. Each is a way to order the measured parts.
 
 | Framework | Parts | Use it for | Watch out |
 |---|---|---|---|

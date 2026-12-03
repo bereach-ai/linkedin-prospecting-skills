@@ -4,7 +4,7 @@ Credit: Neil Rackham (*SPIN Selling*, 1988): only a benefit tied to a need the b
 sale. His firm's own observed calls, not independently replicated. Claude knows the method (feature,
 advantage, benefit, and "so what?" asked until the answer is their week); what follows is when and how here.
 
-**Use when:** the person answered. Who waits: `bereach_inbox`, one-to-one conversations (`groupChat` false)
+**Use when:** the person answered. Who waits: `bereach_inbox`, one-to-one conversations (no `groupChat: true`)
 where `lastMessage.senderProfileUrn` is the other person. Then `bereach_brief` (with `historyVerbatim: 200`
 for their exact words): no word of an answer exists before their last message is on screen.
 **Not when:** in a first message or a follow-up. A benefit pitched at someone who stated no need is the
