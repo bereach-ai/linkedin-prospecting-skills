@@ -3,7 +3,9 @@
 ## The sequence
 
 Applied without asking: **two follow-ups, about 4 days after the first message and 6 days after the
-first follow-up, then stop. Any reply stops it.**
+first follow-up, then stop. Any reply stops it.** The rhythm is what the drafts follow: each follow-up is a
+draft the user approves, and the assistant never schedules or sends one by itself, in BeReach or any other
+tool.
 
 - The first time follow-ups are proposed, say it in one line: "I follow up twice, at 4 and 6 days; tell me
   if your case needs another rhythm." Never a question round, and the drafts are shown in the same answer.

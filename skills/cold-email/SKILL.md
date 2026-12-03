@@ -51,8 +51,10 @@ once, beside the first drafts, never before them.
 - **Follow-up, day 4**, 20 to 40 words, as a reply in the same thread: one new angle or one real customer
   case in the user's words.
 - **Last, day 8 to 14**, 15 to 30 words: the offer and a plain way out in one question.
-- This default is applied without asking; a rhythm the user states replaces it and is saved in
-  `offering` under `## Sequence`. Stop at the first reply, on any channel.
+- This rhythm is what the drafts follow, without asking; a rhythm the user states replaces it and is saved
+  in `offering` under `## Sequence`. Every follow-up is a draft too, shown when the user asks for it: the
+  assistant never schedules, sends or queues an email, in any mailbox or tool, even when it can. Stop at the
+  first reply, on any channel.
 - Nothing invented: no fact, figure, customer or offer the user did not give. The offer exists before the
   send.
 - The footer for the recipient's country goes on email 1: `references/legal.md` when the first email to a
