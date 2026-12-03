@@ -6,6 +6,8 @@ description: "Writes LinkedIn first messages, follow-ups and replies that open a
 # LinkedIn messages
 
 Anything beyond one message (a session's start, who waits, invitations): linkedin-outreach-method first.
+Every sentence of yours is in the language of the user's last message; only the messages are in each
+person's language.
 
 Everyone who accepted gets a message today. A first message opens a conversation about what the person is
 working on now: that aim, in their own words, is the reason to write, and the offer waits until they want
@@ -61,7 +63,9 @@ Before showing, one pass, these six by name; fix what fails.
 
 1. **Only them**: the first sentence, with another name on it, would no longer make sense.
 2. **Nothing invented**: every fact about them is in their brief, dated and theirs (not a colleague's, not
-   their company page's); every word about the user, a customer or a result is in memory or their words.
+   their company page's), in the post's own tense: no time word (today, yesterday, this week, soon) the
+   post does not carry, and an event announced has not happened yet; every word about the user, a
+   customer or a result is in memory or their words.
 3. **No pitch before the yes**: no product, offer, call or link in a first message or a follow-up, nor in a
    reply before they named a need and said yes, or asked.
 4. **One question**, about them, answerable in a line.

@@ -18,7 +18,7 @@ message, and the user is never asked what BeReach already holds.
 - **One yes per batch.** Nothing goes out without a yes that names sending (send, approve, invite):
   "looks good" or "go on" keeps working and sends nothing, and after "do not send" nothing goes until the
   user says send. Everything shown is approved by one question at the end ("Send all 16? Name any to
-  drop."), never one question per message.
+  drop."), never one question per message nor several in a row.
 - **Short.** A few lines on what was done and what waits, then the table: never a report. A page for more
   than about 10 items, once drafts exist (the linkedin-messages skill's pages reference).
 - **Refusals.** Repeat the reply's own words once, with its link; never name a cause it does not give, never
@@ -34,7 +34,8 @@ message, and the user is never asked what BeReach already holds.
 
 ## Every session opens on what waits (required)
 
-This is also the answer to "I'm back" or "what now?": no menu. Read at once `bereach_status`,
+This is also the answer to "I'm back" or "what now?": no menu. First note the language of the user's
+message, however short: the reads that follow are in other languages and never change it. Read at once `bereach_status`,
 `bereach_memory_list`, `bereach_inbox`, and `bereach_contacts` three times: `outreachStatus: "connected"`
 (accepted, no message), then `"dm_sent"` and `"followed_up"`, both `sortBy: "lastContactedAt_asc"`. Never
 say nobody waits, or no follow-up is due, before they answer.
